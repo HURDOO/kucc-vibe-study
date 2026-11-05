@@ -41,7 +41,9 @@
     "nsuper",
     "nmodels",
     "npickle",
-    "redeploy"
+    "npickleqr",
+    "redeploy",
+    "end"
   ],
   "sections": {
     "s1": {
