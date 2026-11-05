@@ -1,0 +1,76 @@
+{
+  "title": "KUCC 바이브코딩 스터디 3주차",
+  "order": [
+    "cover",
+    "today",
+    "topic",
+    "divstart",
+    "flow",
+    "agents",
+    "agentsmd",
+    "plan",
+    "run",
+    "dbdivider",
+    "ppt",
+    "vercel",
+    "filelimits",
+    "dbdef",
+    "dbflow",
+    "excel",
+    "sheet2db",
+    "split",
+    "fk",
+    "sql",
+    "divharness",
+    "hrecap",
+    "hfolder",
+    "hmap",
+    "divdeploy",
+    "deploywhat",
+    "signup",
+    "deployenv",
+    "deployrun",
+    "divdesign",
+    "dcompare",
+    "domd",
+    "deploycheck",
+    "domdhow",
+    "dskills",
+    "divnews",
+    "nhitl",
+    "nsuper",
+    "nmodels",
+    "npickle",
+    "redeploy"
+  ],
+  "sections": {
+    "s1": {
+      "description": "시작하기: 오늘 가져갈 것과 오늘의 앱",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "AGENTS.md를 넣고, 계획을 세우고, 한 번에 맡기기",
+      "start": "divstart"
+    },
+    "s3": {
+      "description": "AI가 만드는 동안: DB는 왜 필요하고 어떻게 생겼나",
+      "start": "dbdivider"
+    },
+    "s4": {
+      "description": "하네스 다시 보기: 지난주 약속, 오늘 생긴 docs, 하네스 지도",
+      "start": "divharness"
+    },
+    "s5": {
+      "description": "배포: 가입·연결, 환경변수, Vercel에 올리기",
+      "start": "divdeploy"
+    },
+    "s6": {
+      "description": "배포하는 동안 디자인: 스타일 한 줄, DESIGN.md, 디자인 스킬",
+      "start": "divdesign"
+    },
+    "s7": {
+      "description": "디자인 바꾸는 동안 근황, 그리고 다시 배포",
+      "start": "divnews"
+    }
+  }
+}

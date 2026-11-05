@@ -14,6 +14,8 @@ const paths: Record<string, string> = {
     '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
   Check:
     '<path d="M20 6 9 17l-5-5"/>',
+  CheckCircle:
+    '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
   Clock:
     '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
   Cloud:

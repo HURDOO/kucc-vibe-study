@@ -1,5 +1,6 @@
 import { slideIcon } from "./slide-icons";
 import weekTwoDeck from "./slides/week2/deck.json";
+import weekFourDeck from "./slides/week4/deck.json";
 
 // claude.ai Artifact 덱의 슬라이드 원문(1920×1080)
 const files = import.meta.glob<string>("./slides/week*/*.html", {
@@ -57,7 +58,7 @@ const weekOneOrder = [
   "end",
 ] as const;
 export type SlideId = (typeof weekOneOrder)[number];
-export type DeckWeek = 1 | 2;
+export type DeckWeek = 1 | 2 | 4;
 
 function titleOf(html: string) {
   const heading = html.match(/<h[12][^>]*>([\s\S]*?)<\/h[12]>/)?.[1] ?? "";
@@ -97,6 +98,7 @@ function buildDeck(week: DeckWeek, order: readonly string[]) {
 export const decks = {
   1: { title: "1주차", slides: buildDeck(1, weekOneOrder) },
   2: { title: "2주차", slides: buildDeck(2, weekTwoDeck.order) },
+  4: { title: "4주차", slides: buildDeck(4, weekFourDeck.order) },
 } satisfies Record<DeckWeek, { title: string; slides: unknown[] }>;
 
 export function deckSlideHref(week: DeckWeek, id: string) {

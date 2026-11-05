@@ -124,3 +124,12 @@
     opacity: 0;
   }
 }
+
+/* Artifact <x-shape kind="arrow-right">: 크기와 색은 인라인 style을 따른다 */
+.deck-slide x-shape {
+  display: block;
+  flex-shrink: 0;
+}
+.deck-slide x-shape[kind="arrow-right"] {
+  clip-path: polygon(0 30%, 60% 30%, 60% 0, 100% 50%, 60% 100%, 60% 70%, 0 70%);
+}

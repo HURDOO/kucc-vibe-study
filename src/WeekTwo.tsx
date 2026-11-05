@@ -383,7 +383,7 @@ export default function WeekTwo() {
           </LessonSection>
           <div className="next-week">
             <span>NEXT WEEK</span>
-            <a href="#/week/3">
+            <a href="#/week/4">
               <div>
                 <h3>노트북을 덮으면, 내 커뮤니티도 꺼진다</h3>
                 <p>

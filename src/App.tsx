@@ -3,6 +3,7 @@ import CommunityPage from "./Community";
 import { currentWeek, prompts, weeks, type Week } from "./content";
 import WeekOne from "./WeekOne";
 import WeekTwo from "./WeekTwo";
+import WeekFour from "./WeekFour";
 import { decks, type DeckWeek } from "./slides";
 import "./slide-deck.css";
 import {
@@ -49,7 +50,7 @@ function CurriculumRows({ compact = false }: { compact?: boolean }) {
                 <span className="status-label">
                   {week.number === currentWeek
                     ? "이번 주"
-                    : week.number < currentWeek
+                    : week.number < currentWeek && week.number in decks
                       ? "자료 보기"
                       : "미리보기"}
                 </span>
@@ -67,7 +68,7 @@ function Home() {
       href: `#/week/${currentWeek}`,
       icon: "book" as const,
       title: "실습 안내",
-      text: "스킬로 기획서 쓰기부터 터널까지 순서대로 따라가요",
+      text: "AGENTS.md부터 배포·디자인까지 순서대로 따라가요",
     },
     {
       href: `#/slides/${currentWeek}/1`,
@@ -78,7 +79,7 @@ function Home() {
     {
       href: `#/prompts?category=week${currentWeek}`,
       icon: "copy" as const,
-      title: "프롬프트 #1–#9",
+      title: "프롬프트 #1–#6",
       text: "슬라이드의 번호 그대로, 필요할 때 복사해요",
     },
     {
@@ -104,11 +105,11 @@ function Home() {
             <h1 className="gradient-title">
               바이브코딩으로
               <br />
-              간단한 커뮤니티 만들기
+              내 메모 앱 배포하기
             </h1>
             <p className="hero-description">
-              서버를 만들고, 내 노트북을 인터넷에 열고, 에이전트에게 기억과
-              노하우를 남겨요.
+              DB를 붙이고, 인터넷에 올리고, 에이전트에게 일할 판과 디자인
+              감각을 깔아 줘요.
             </p>
             <div className="hero-actions">
               <a className="button primary" href={`#/week/${currentWeek}`}>
@@ -126,7 +127,7 @@ function Home() {
         <div className="section-heading">
           <div>
             <Eyebrow>THIS WEEK</Eyebrow>
-            <h2>오늘은 서로의 커뮤니티에 놀러가요.</h2>
+            <h2>오늘은 노트북 없이 돌아가는 서비스를 올려요.</h2>
             <p>수업 중에 필요한 자료를 여기서 바로 열어요.</p>
           </div>
         </div>
@@ -148,6 +149,10 @@ function Home() {
         </nav>
         <nav className="past-week" aria-label="지난 주차 자료">
           <span>지난 주차</span>
+          <strong>2주차 · {weeks[1].subtitle}</strong>
+          <a href="#/week/2">실습 안내</a>
+          <a href="#/slides/2/1">슬라이드</a>
+          <a href="#/prompts?category=week2">프롬프트</a>
           <strong>1주차 · {weeks[0].subtitle}</strong>
           <a href="#/week/1">실습 안내</a>
           <a href="#/slides/1/1">슬라이드</a>
@@ -262,6 +267,7 @@ function UpcomingWeek({ week }: { week: Week }) {
 }
 
 const promptTabs = [
+  { id: "week4", label: "4주차" },
   { id: "week2", label: "2주차" },
   { id: "week1", label: "1주차" },
   { id: "common", label: "공통 도구" },
@@ -339,7 +345,7 @@ function PromptsPage({ initialCategory }: { initialCategory: string | null }) {
           <PromptCard
             key={prompt.id}
             prompt={prompt}
-            defaultOpen={prompt.category === "week2" || prompt.id === "1-1"}
+            defaultOpen={prompt.category === `week${currentWeek}` || prompt.id === "1-1"}
           />
         ))}
       </div>
@@ -743,7 +749,7 @@ export default function App() {
   const [hash, setHash] = useState(window.location.hash.slice(1) || "/");
   const [path, query = ""] = hash.split("?");
   const weekMatch = path.match(/^\/week\/([1-7])\/?$/);
-  const slideMatch = path.match(/^\/slides\/([12])\/(\d+)\/?$/);
+  const slideMatch = path.match(/^\/slides\/([124])\/(\d+)\/?$/);
   const slideWeek = (slideMatch ? Number(slideMatch[1]) : 1) as DeckWeek;
   const slideIndex = slideMatch ? Number(slideMatch[2]) - 1 : -1;
   const isSlide =
@@ -794,6 +800,8 @@ export default function App() {
         <WeekOne />
       ) : weekMatch[1] === "2" ? (
         <WeekTwo />
+      ) : weekMatch[1] === "4" ? (
+        <WeekFour />
       ) : (
         <UpcomingWeek week={weeks[Number(weekMatch[1]) - 1]} />
       );

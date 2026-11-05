@@ -1,8 +1,9 @@
 import { weekOnePrompts } from "./week-one";
 import { weekTwoPrompts } from "./week-two";
+import { weekFourPrompts } from "./week-four";
 
 // 홈과 메뉴가 먼저 보여줄 이번 주차
-export const currentWeek = 2;
+export const currentWeek = 4;
 
 export type Week = {
   number: number;
@@ -59,16 +60,16 @@ export const weeks: Week[] = [
   },
   {
     number: 4,
-    title: "이번에는, 내 아이디어",
-    subtitle: "프로젝트 주제와 프로토타입",
-    topic: "모델 선택 · 토큰과 대화 맥락",
+    title: "노트북 없이 돌아가게",
+    subtitle: "내 메모 앱 배포하기",
+    topic: "DB · 배포 · 하네스 · 디자인",
     description:
-      "요즘 불편했던 일에서 만들거리를 찾습니다. 꼭 필요한 화면부터 만들어 아이디어를 확인합니다.",
-    outcome: "누구를 위한 것인지 설명할 수 있는 시제품",
+      "폰과 노트북에서 같은 메모를 보는 앱을 만들고, Supabase DB와 Vercel로 처음 인터넷에 배포합니다. DESIGN.md로 디자인도 바꿔 봅니다.",
+    outcome: "노트북을 꺼도 열리는 내 메모 앱 주소",
     goals: [
-      "누가 언제 쓸 도구인지 한 문장으로 정합니다.",
-      "핵심 화면을 만들고 주변 사람에게 보여줍니다.",
-      "작업의 크기에 맞게 모델과 요청 범위를 선택합니다.",
+      "AGENTS.md로 계획은 멈추고, 실행은 끝까지 한 번에 맡깁니다.",
+      "DB가 왜 필요한지, 서버와 DB가 어떻게 나눠 일하는지 이해합니다.",
+      "Vercel과 Supabase로 배포하고 DESIGN.md로 디자인을 바꿉니다.",
     ],
   },
   {
@@ -120,7 +121,7 @@ export type Prompt = {
   // 슬라이드의 "프롬프트 #번호". 없으면 id를 표시한다.
   number?: string;
   title: string;
-  category: "week1" | "week2" | "common";
+  category: "week1" | "week2" | "week4" | "common";
   when: string;
   text: string;
   check: string;
@@ -129,6 +130,7 @@ export type Prompt = {
   clone?: boolean;
 };
 export const prompts: Prompt[] = [
+  ...weekFourPrompts,
   ...weekTwoPrompts,
   ...weekOnePrompts,
   {
