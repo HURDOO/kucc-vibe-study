@@ -13,22 +13,22 @@ export const weekFiveBuildPrompt = `이 폴더에 아래 두 파일을 그대로
 - 구조: 프레임워크 없는 정적 HTML/CSS/JS + Cloudflare Worker 하나. AI 호출은 Worker의 /api/solve에서만 (사진은 저장 안 함)
 - 기능: 버튼 촬영(자동 촬영 금지), 업로드 전 긴 변 1280px JPEG로 축소, 모델 선택, 응답 시간 표시
 - 디자인: 설치된 taste-skill, 컨셉은 스마트 글래스 HUD (전체 화면 뷰파인더 + 하단 셔터)
-- AI: 고려대학교 API Gateway(OpenAI 호환). 문서 https://docs.factchat.kr/docs/korea-seoul/api-gateway/getting-started/overview 를 읽고 그대로 따를 것. 환경변수 AI_BASE_URL, AI_API_KEY, AI_DEFAULT_MODEL. 기본 모델은 /models에서 찾은 Claude Haiku 5.5, 드롭다운엔 Claude·GPT·Gemini 하나씩
+- AI: 고려대학교 API Gateway(OpenAI 호환). 문서 https://docs.factchat.kr/docs/korea-seoul/api-gateway/getting-started/overview 를 읽고 그대로 따를 것. 주소는 https://api.baze.co/v1/gateway. 키는 이 폴더의 apikey.txt에 키 값만 한 줄로 들어 있음. 서버 코드는 환경변수 AI_API_KEY로 읽고, 필요한 설정은 apikey.txt를 보고 알아서 만들 것. 기본 모델은 /models에서 찾은 Claude Haiku 5.5, 드롭다운엔 Claude·GPT·Gemini 하나씩
 - DB 없음
 - 배포: wrangler 임시 배포(로그인 없이)
 
 === AGENTS.md ===
 # 작업 규칙
-- 시작하면 저장소 구성: .gitignore(.env*, .dev.vars, node_modules, .wrangler), docs/SPEC.md·TASKS.md·DECISIONS.md를 PROJECT_BRIEF.md 기준으로 작성
+- 시작하면 저장소 구성: .gitignore(apikey.txt, .env*, .dev.vars, node_modules, .wrangler), docs/SPEC.md·TASKS.md·DECISIONS.md를 PROJECT_BRIEF.md 기준으로 작성
 - 계획을 짧게 보여 주고, 확인받으면 멈추지 말고 끝까지. 사람만 할 수 있는 일(키 발급)만 요청하고 멈출 것
 ## 빌드
-- 로컬에서만(wrangler dev). 로컬 실행에 필요하면 .env.local 값을 wrangler가 읽게 설정
-- AI는 .env.local의 키로 실제 1회만 테스트(테스트용 문제 이미지는 직접 생성)
+- 로컬에서만(wrangler dev). 로컬 실행에 필요한 설정(.dev.vars 등)은 apikey.txt를 보고 알아서 만들기
+- AI는 apikey.txt의 키로 실제 1회만 테스트(테스트용 문제 이미지는 직접 생성)
 - git commit까지, push 금지
 ## 배포
-- npx wrangler deploy --temporary로 로그인 없이 임시 계정에 배포. AI 변수는 --secrets-file .env.local로 같이 올리기 → 배포 주소로 실제 호출 1회 검증 → 배포 주소와 임시 계정 만료 시간 안내
+- npx wrangler deploy --temporary로 로그인 없이 임시 계정에 배포. apikey.txt의 키를 AI_API_KEY 비밀값(secret)으로 같이 올리기 → 배포 주소로 실제 호출 1회 검증 → 배포 주소와 임시 계정 만료 시간 안내
 ## 보안
-- 키를 화면 코드에 넣지 말 것, 비밀값 출력 금지, .env* 커밋 금지, 키 바꾸면 재배포`;
+- 키를 화면 코드에 넣지 말 것, 키 값을 화면·로그에 출력 금지, apikey.txt·.env*·.dev.vars 커밋 금지, 키 바꾸면 재배포`;
 
 // 발표 슬라이드의 "프롬프트 #번호" 문구 그대로
 export const weekFivePrompts: Prompt[] = [
@@ -37,7 +37,7 @@ export const weekFivePrompts: Prompt[] = [
     number: "#1",
     title: "빌드 맡기기",
     category: "week5",
-    when: "STEP 3 · .env.local이 있는 새 폴더에서 Codex 새 채팅",
+    when: "STEP 3 · apikey.txt가 있는 새 폴더에서 Codex 새 채팅",
     text: weekFiveBuildPrompt,
     check:
       "계획 순서가 말이 되는지, .gitignore를 맨 처음에 만드는지 확인하고 질문에 짧게 답해요.",
@@ -56,17 +56,6 @@ export const weekFivePrompts: Prompt[] = [
 
 // 프롬프트 목록에는 넣지 않고 5주차 페이지에서만 보여 주는 준비 단계
 export const weekFiveSetup: Prompt[] = [
-  {
-    id: "5-env",
-    number: "키",
-    title: ".env.local 두 줄",
-    category: "week5",
-    when: "STEP 1 · llm.korea.ac.kr에서 API 키를 만든 뒤 새 프로젝트 폴더에",
-    text: "AI_BASE_URL=https://api.baze.co/v1/gateway\nAI_API_KEY=여기에 내 키",
-    destination: ".env.local에 붙여넣기",
-    check:
-      "키는 비밀번호예요. 채팅방이나 화면 공유, 인증샷에 보이지 않게 하세요.",
-  },
   {
     id: "5-skill",
     number: "스킬",

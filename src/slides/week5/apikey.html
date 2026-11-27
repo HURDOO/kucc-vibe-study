@@ -3,14 +3,15 @@
 <div class="row">
 <div class="card"><div class="iconrow"><p class="num">1</p><p class="tag">Gateway 접속</p></div><p class="body"><b>llm.korea.ac.kr</b> 로그인 → 왼쪽 아래 <b>API Gateway</b></p></div>
 <div class="card"><div class="iconrow"><p class="num">2</p><p class="tag">키 만들기</p></div><p class="body"><b>API 키</b> 탭 → <b>API 키 생성</b>, 바로 복사</p></div>
-<div class="card card-red"><div class="iconrow"><p class="num">3</p><p class="tag">.env.local에 넣기</p></div><p class="body">새 프로젝트 폴더에 파일을 만들고 <b>두 줄</b></p></div>
+<div class="card card-red"><div class="iconrow"><p class="num">3</p><p class="tag">apikey.txt에 넣기</p></div><p class="body">새 프로젝트 폴더에 파일을 만들고 <b>키만 한 줄</b></p></div>
 </div>
 <div class="term">
-<div class="term-bar"><div class="dots"><div class="dot-r"></div><div class="dot-y"></div><div class="dot-g"></div></div><p class="term-label">새 프로젝트 폴더 / .env.local</p></div>
-<p class="code"><span class="c-muted">AI_BASE_URL=</span>https://api.baze.co/v1/gateway<br><span class="c-gold">AI_API_KEY=</span><span class="c-cyan">여기에 내 키</span></p>
+<div class="term-bar"><div class="dots"><div class="dot-r"></div><div class="dot-y"></div><div class="dot-g"></div></div><p class="term-label">새 프로젝트 폴더 / apikey.txt</p></div>
+<p class="code"><span class="c-cyan">여기에 복사한 키만 붙여넣기</span></p>
+<p class="say"><span class="c-muted">변수 이름 · 주소 같은 나머지 설정은 </span><span class="c-gold">Codex가 알아서</span><span class="c-muted"> 해요</span></p>
 </div>
 <div class="fill"></div>
 <div class="tip"><x-icon class="tip-icon" name="Warning"></x-icon><p class="tip-text">키는 <b>비밀번호</b>예요. 채팅방이나 화면 공유에 올리지 마세요. 이게 뭔지는 조금 있다가 설명할게요.</p></div>
 <img class="logo" src="/slides/kucc-logo.svg" alt="KUCC 로고">
-<aside>같이 학교 API 키를 발급받아요. llm.korea.ac.kr에 로그인해서 왼쪽 아래 API Gateway, API 키 탭, 오른쪽 위 API 키 생성 순서로 키를 하나 만들고, 새 프로젝트 폴더에 .env.local 파일을 만들어서 두 줄을 넣어요. 이 키는 서버(함수)가 AI를 부를 때 써요. 미리 넣어 두면 에이전트가 빌드하면서 실제 AI로 한 번 테스트해 볼 수 있고, 배포할 때 Cloudflare 비밀값으로 같이 올라가요. 키가 뭔지는 서버리스 이야기 뒤에 설명할게요.</aside>
+<aside>같이 학교 API 키를 발급받아요. llm.korea.ac.kr에 로그인해서 왼쪽 아래 API Gateway, API 키 탭, 오른쪽 위 API 키 생성 순서로 키를 하나 만들고, 새 프로젝트 폴더에 apikey.txt 파일을 만들어서 복사한 키만 한 줄 붙여넣어요. 변수 이름이나 주소 같은 나머지 설정은 Codex가 이 파일을 보고 알아서 해요. 이 키는 서버(함수)가 AI를 부를 때 써요. 미리 넣어 두면 에이전트가 빌드하면서 실제 AI로 한 번 테스트해 볼 수 있고, 배포할 때 Cloudflare 비밀값으로 같이 올라가요. 키가 뭔지는 서버리스 이야기 뒤에 설명할게요.</aside>
 </section>

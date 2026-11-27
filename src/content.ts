@@ -82,7 +82,7 @@ export const weeks: Week[] = [
       "폰으로 문제를 찍으면 서버가 학교 AI로 풀어 주는 앱을 만들고, 로그인 없이 Cloudflare에 임시로 배포합니다. API 키를 왜 서버에만 두는지도 알아봅니다.",
     outcome: "폰에서 문제를 찍으면 답이 뜨는 workers.dev 주소",
     goals: [
-      "학교 API 키를 발급받고 .env.local에만 넣습니다.",
+      "학교 API 키를 발급받아 apikey.txt에 넣고, 설정은 Codex에게 맡깁니다.",
       "서버리스에서 화면과 함수가 어떻게 나눠 일하는지 이해합니다.",
       "wrangler 임시 배포로 로그인 없이 올리고 인증샷을 남깁니다.",
     ],

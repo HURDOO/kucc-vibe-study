@@ -68,18 +68,20 @@ export default function WeekFive() {
           title="학교 API 키와 디자인 스킬 준비"
           description="llm.korea.ac.kr 로그인 → 왼쪽 아래 API Gateway → API 키 탭 → 오른쪽 위 API 키 생성. 키는 바로 복사해 두세요."
         >
-          <PromptCard prompt={prompt("5-env")} />
-          <PromptCard prompt={prompt("5-skill")} />
           <p className="small-note">
-            화면 위치는 <a href={slide("keywhere")}>키 발급 슬라이드</a>에서
-            볼 수 있어요.
+            새 프로젝트 폴더에 apikey.txt 파일을 만들고 복사한 키만 한 줄
+            붙여넣어요. 변수 이름이나 주소 같은 나머지 설정은 Codex가 알아서
+            해요. 키는 비밀번호라 채팅방, 화면 공유, 인증샷에 보이지 않게
+            하세요. 화면 위치는{" "}
+            <a href={slide("keywhere")}>키 발급 슬라이드</a>에서 볼 수 있어요.
           </p>
+          <PromptCard prompt={prompt("5-skill")} />
         </LessonSection>
         <LessonSection
           id="build"
           number="03"
           title="빌드 맡기기"
-          description="프롬프트 #1을 통째로 복사해, .env.local이 있는 폴더에서 Codex 새 채팅에 붙여넣어요."
+          description="프롬프트 #1을 통째로 복사해, apikey.txt가 있는 폴더에서 Codex 새 채팅에 붙여넣어요."
         >
           <PromptCard prompt={prompt("5-1")} />
         </LessonSection>
@@ -92,7 +94,7 @@ export default function WeekFive() {
           <PromptCard prompt={prompt("5-2")} />
           <p className="small-note">
             배포 주소(workers.dev)를 폰으로 열고 아무 문제나 찍어 AI 답이 뜨면,
-            주소창과 답이 같이 보이게 캡처해 보내요. API 키나 .env.local
+            주소창과 답이 같이 보이게 캡처해 보내요. API 키나 apikey.txt
             화면은 절대 찍지 마세요. 임시 주소는 시간이 지나면 사라지니 바로
             찍어요.
           </p>
