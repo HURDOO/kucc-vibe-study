@@ -128,14 +128,14 @@ export default function WeekOne() {
       <div className="breadcrumb">
         <a href="#/curriculum">커리큘럼</a>
         <span aria-hidden="true">/</span>
-        <span>1주차</span>
+        <span>2주차</span>
       </div>
       <div className="lesson-intro">
         <span className="page-mark" aria-hidden="true">
-          01
+          02
         </span>
         <div>
-          <Eyebrow>WEEK 01 · BUILD, TRY, IMPROVE</Eyebrow>
+          <Eyebrow>WEEK 02 · BUILD, TRY, IMPROVE</Eyebrow>
           <h1 className="gradient-title">
             내가 쓸 도구,
             <br />
@@ -460,7 +460,7 @@ export default function WeekOne() {
           </LessonSection>
           <div className="next-week">
             <span>NEXT WEEK</span>
-            <a href="#/week/2">
+            <a href="#/week/3">
               <div>
                 <h3>간단한 커뮤니티 만들기</h3>
                 <p>서버와 클라이언트, AGENTS.md와 Skills, 내 노트북을 인터넷에 열기</p>

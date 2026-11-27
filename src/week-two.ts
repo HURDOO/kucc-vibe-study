@@ -1,6 +1,6 @@
 import type { Prompt } from "./content";
 
-// 2주차 발표 슬라이드(agents-write)의 AGENTS.md 문구. 묶음 사이에만 빈 줄을 넣었다.
+// 3주차(덱 제목 "2주차") 발표 슬라이드(agents-write)의 AGENTS.md 문구. 묶음 사이에만 빈 줄을 넣었다.
 export const agentsMd = `# 작업 지침
 - 작업을 시작하기 전, docs 폴더의 문서를 읽고 현재 상황을 확인한다.
 - docs 폴더가 없다면 만들고, TASKS.md · DECISIONS.md · STATES.md를 작성한다.
@@ -15,13 +15,13 @@ export const agentsMd = `# 작업 지침
 # 확인용
 - 매 작업을 시작하기 전, ‘크림치즈 허니!’를 외치고 시작한다.`;
 
-// 2주차 발표 슬라이드의 "프롬프트 #번호" 문구 그대로. 기술 범위 답변은 scope 슬라이드의 여섯 칸을 옮겼다.
+// 3주차(덱 제목 "2주차") 발표 슬라이드의 "프롬프트 #번호" 문구 그대로. 기술 범위 답변은 scope 슬라이드의 여섯 칸을 옮겼다.
 export const weekTwoPrompts: Prompt[] = [
   {
     id: "2-1",
     number: "#1",
     title: "BRIEF 스킬 만들기",
-    category: "week2",
+    category: "week3",
     when: "STEP 1 · kucc-vibe-study-week1 프로젝트의 새 채팅에서",
     text: "이 폴더의 PROJECT_BRIEF.txt 양식 참고해서 project-brief 스킬로 만들어줘.",
     check:
@@ -31,7 +31,7 @@ export const weekTwoPrompts: Prompt[] = [
     id: "2-2",
     number: "#2",
     title: "새 폴더에서 기획서 쓰기",
-    category: "week2",
+    category: "week3",
     when: "STEP 2 · kucc-vibe-study-week2 폴더를 프로젝트로 추가한 새 채팅에서",
     text: "project-brief 스킬로 커뮤니티 사이트 기획서 같이 쓰자",
     check:
@@ -41,7 +41,7 @@ export const weekTwoPrompts: Prompt[] = [
     id: "2-scope",
     number: "답변",
     title: "기술 범위 답변",
-    category: "week2",
+    category: "week3",
     when: "STEP 2 · 에이전트가 기술 칸을 물어볼 때",
     text: "기술 범위는 이렇게 정해줘.\n1. 로그인 없음: 닉네임만 적고 글쓰기\n2. 사진 없음: 글만 올리기\n3. DB 없음: 파일에 저장\n4. Node 서버 하나: 지난주에 설치한 Node.js로\n5. 글은 CSV 파일에 저장: 엑셀에서 한글이 안 깨지게 UTF-8 BOM으로\n6. 껐다 켜도 글 유지: 서버를 재시작해도 그대로",
     check:
@@ -51,7 +51,7 @@ export const weekTwoPrompts: Prompt[] = [
     id: "2-3",
     number: "#3",
     title: "구현 맡기기",
-    category: "week2",
+    category: "week3",
     when: "STEP 3 · 기획서가 완성된 다음",
     text: "PROJECT_BRIEF 기반으로 개발 시작해.\n개발 끝나면 서버 주소 알려주고 열어줘.",
     check:
@@ -61,7 +61,7 @@ export const weekTwoPrompts: Prompt[] = [
     id: "2-4",
     number: "#4",
     title: "AGENTS.md 내용",
-    category: "week2",
+    category: "week3",
     when: "STEP 6 · kucc-vibe-study-week2/AGENTS.md 파일에 붙여넣기",
     text: agentsMd,
     destination: "AGENTS.md에 붙여넣기",
@@ -72,7 +72,7 @@ export const weekTwoPrompts: Prompt[] = [
     id: "2-5",
     number: "#5",
     title: "채팅 A · 결정 하나 내리기",
-    category: "week2",
+    category: "week3",
     when: "STEP 7 · 새 채팅 A에서",
     text: "글 삭제 기능 추가해줘. 로그인이 없으니까 글 쓸 때 비밀번호 4자리를 받고, 맞아야 삭제되게 해줘.",
     check:
@@ -82,7 +82,7 @@ export const weekTwoPrompts: Prompt[] = [
     id: "2-6",
     number: "#6",
     title: "채팅 B · 아무 설명 없이",
-    category: "week2",
+    category: "week3",
     when: "STEP 9 · 또 새 채팅 B를 열고",
     text: "글 수정 기능 추가해줘",
     check:
@@ -92,7 +92,7 @@ export const weekTwoPrompts: Prompt[] = [
     id: "2-7",
     number: "#7",
     title: "터널 열기",
-    category: "week2",
+    category: "week3",
     when: "STEP 10 · 커뮤니티 서버가 켜져 있을 때",
     text: "cloudflared로 지금 켜진 서버를 임시 터널로 인터넷에 공개해줘.\n설치가 안 되어 있으면 설치하고, 주소는 QR 코드로도 보여줘.",
     check:
@@ -102,7 +102,7 @@ export const weekTwoPrompts: Prompt[] = [
     id: "2-8",
     number: "#8",
     title: "tunnel 스킬로 저장",
-    category: "week2",
+    category: "week3",
     when: "STEP 12 · 터널을 연 그 채팅에서",
     text: "방금 터널 연 과정을 tunnel 스킬로 저장해줘. 다음엔 설치 확인부터 QR 코드까지 한 번에 하게. 어떤 프로젝트에서든 쓸 수 있게 저장해줘.",
     check: "저장이 끝나면 SKILL.md 파일을 열어 달라고 하세요.",
@@ -111,7 +111,7 @@ export const weekTwoPrompts: Prompt[] = [
     id: "2-9a",
     number: "#9",
     title: "터널 끄기",
-    category: "week2",
+    category: "week3",
     when: "STEP 13 · 원래 채팅에서",
     text: "터널 꺼줘",
     check: "터널을 끈 다음, 새 채팅을 열어 아래 프롬프트를 입력해요.",
@@ -120,7 +120,7 @@ export const weekTwoPrompts: Prompt[] = [
     id: "2-9b",
     number: "#9",
     title: "새 채팅에서 대충 말하기",
-    category: "week2",
+    category: "week3",
     when: "STEP 13 · 새 채팅에서",
     text: "그 전에 스킬로 저장해둔거 뭐였지 터널이었나 여는거 그거 해줘",
     check:
@@ -130,7 +130,7 @@ export const weekTwoPrompts: Prompt[] = [
 
 export function weekTwoPrompt(id: string) {
   const prompt = weekTwoPrompts.find((item) => item.id === id);
-  if (!prompt) throw new Error(`2주차 프롬프트가 없습니다: ${id}`);
+  if (!prompt) throw new Error(`3주차 프롬프트가 없습니다: ${id}`);
   return prompt;
 }
 
@@ -253,5 +253,5 @@ export const filledBrief = [
   ["저장", "‘다른 이름으로 저장’", "서버의 posts.csv"],
   ["로그인·권한", "X", "비밀번호 4자리로 대신"],
   ["공개 범위", "내 크롬에서만", "터널로 인터넷 어디서든"],
-  ["배포 환경", "–", "아직 내 노트북 → 3주차!"],
+  ["배포 환경", "–", "아직 내 노트북 → 4주차!"],
 ];

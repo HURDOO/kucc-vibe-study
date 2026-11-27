@@ -19,7 +19,7 @@ import {
   weekTwoPrompt,
 } from "./week-two";
 
-const slide = (id: string) => deckSlideHref(2, id);
+const slide = (id: string) => deckSlideHref(3, id);
 
 function SlideLink({ id, children = "이 부분 슬라이드로 보기" }: { id: string; children?: ReactNode }) {
   return (
@@ -106,14 +106,14 @@ export default function WeekTwo() {
       <div className="breadcrumb">
         <a href="#/curriculum">커리큘럼</a>
         <span aria-hidden="true">/</span>
-        <span>2주차</span>
+        <span>3주차</span>
       </div>
       <div className="lesson-intro">
         <span className="page-mark" aria-hidden="true">
-          02
+          03
         </span>
         <div>
-          <Eyebrow>WEEK 02 · SERVER, TUNNEL, MEMORY</Eyebrow>
+          <Eyebrow>WEEK 03 · SERVER, TUNNEL, MEMORY</Eyebrow>
           <h1 className="gradient-title">
             바이브코딩으로
             <br />
@@ -141,7 +141,7 @@ export default function WeekTwo() {
             <Icon name="users" size={16} />
             커뮤니티 올리기·둘러보기
           </a>
-          <a className="text-link" href="#/prompts?category=week2">
+          <a className="text-link" href="#/prompts?category=week3">
             <Icon name="copy" size={16} />
             프롬프트 #1–#9 모아보기
           </a>
@@ -366,8 +366,8 @@ export default function WeekTwo() {
             description="지난주 BRIEF에서 비워 두었던 칸을 오늘 채웠어요."
           >
             <CompareTable
-              caption="1주차와 2주차 비교"
-              head={["항목", "1주차 · PDF 편집기", "2주차 · 커뮤니티"]}
+              caption="2주차와 3주차 비교"
+              head={["항목", "2주차 · PDF 편집기", "3주차 · 커뮤니티"]}
               rows={filledBrief}
             />
             <div className="finish-note">

@@ -6,12 +6,13 @@ import type { SlideId } from "./slides";
 export { brief, improvementsBrief };
 export const weekOneRepository =
   "https://github.com/HURDOO/kucc-vibe-study-week1.git";
-// 1주차 발표 슬라이드(clone, open, impl1, impl2)의 프롬프트 문구 그대로
+// 2주차(덱 제목 "1주차") 발표 슬라이드(clone, open, impl1, impl2)의 프롬프트 문구 그대로
 export const weekOnePrompts: Prompt[] = [
   {
     id: "1-1",
+    number: "#1",
     title: "프로젝트 받아오기",
-    category: "week1",
+    category: "week2",
     when: "STEP 1 · 첫 번째 프롬프트",
     clone: true,
     text: "[실습 레포 주소] 를\n바탕화면에 git clone 해줘.",
@@ -20,16 +21,18 @@ export const weekOnePrompts: Prompt[] = [
   },
   {
     id: "1-2",
+    number: "#2",
     title: "PROJECT_BRIEF 파일 열기",
-    category: "week1",
+    category: "week2",
     when: "STEP 2 · 받아온 폴더를 프로젝트로 연 다음",
     text: "PROJECT_BRIEF 파일 열어줘",
     check: "오른쪽 사이드 패널의 ‘파일’에서 PROJECT_BRIEF.txt를 띄워 둬요.",
   },
   {
     id: "1-3",
+    number: "#3",
     title: "1차 구현 맡기기",
-    category: "week1",
+    category: "week2",
     when: "STEP 3 · PROJECT_BRIEF를 함께 읽은 다음",
     text: "PROJECT_BRIEF 기반으로 구현해줘",
     check:
@@ -37,8 +40,9 @@ export const weekOnePrompts: Prompt[] = [
   },
   {
     id: "1-4",
+    number: "#4",
     title: "2차 구현 맡기기",
-    category: "week1",
+    category: "week2",
     when: "STEP 6 · IMPROVEMENTS_BRIEF.txt를 작성하고 저장한 다음",
     text: "IMPROVEMENTS_BRIEF 기반으로 구현해줘",
     check:

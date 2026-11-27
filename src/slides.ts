@@ -11,7 +11,7 @@ const files = import.meta.glob<string>("./slides/week*/*.html", {
   eager: true,
 });
 
-// "KUCC 바이브코딩 스터디 1주차" 덱의 순서
+// "KUCC 바이브코딩 스터디 1주차" 덱(사이트 2주차)의 순서
 const weekOneOrder = [
   "cover",
   "leader",
@@ -60,7 +60,8 @@ const weekOneOrder = [
   "end",
 ] as const;
 export type SlideId = (typeof weekOneOrder)[number];
-export type DeckWeek = 1 | 2 | 4 | 5;
+// 사이트 주차 번호. 1주차는 노션으로 진행해 덱이 없다.
+export type DeckWeek = 2 | 3 | 4 | 5;
 
 function titleOf(html: string) {
   const heading = html.match(/<h[12][^>]*>([\s\S]*?)<\/h[12]>/)?.[1] ?? "";
@@ -71,11 +72,12 @@ function titleOf(html: string) {
   return (text ?? "").replace(/\s+/g, " ").trim();
 }
 
-function buildDeck(week: DeckWeek, order: readonly string[]) {
+// folder: src/slides/week<folder>. 2·3주차 덱은 예전 번호 폴더(week1, week2)에 있다.
+function buildDeck(folder: number, order: readonly string[]) {
   return order
     .map((id) => {
-      const html = files[`./slides/week${week}/${id}.html`];
-      if (!html) throw new Error(`슬라이드 파일이 없습니다: week${week}/${id}`);
+      const html = files[`./slides/week${folder}/${id}.html`];
+      if (!html) throw new Error(`슬라이드 파일이 없습니다: week${folder}/${id}`);
       return { id, html };
     })
     .filter(({ html }) => !/^<section\b[^>]*\shidden[\s>=]/.test(html))
@@ -87,7 +89,7 @@ function buildDeck(week: DeckWeek, order: readonly string[]) {
       );
       // 1주차를 만들 당시 Artifact는 값 두 개짜리 gap을 적용하지 않았다.
       // 2주차 PDF에서는 grid의 행·열 gap이 모두 적용되어 그대로 둔다.
-      if (week === 1) body = body.replace(/gap:\s*\d+px\s+\d+px;?/g, "");
+      if (folder === 1) body = body.replace(/gap:\s*\d+px\s+\d+px;?/g, "");
       // 지금 Artifact는 400px보다 큰 글자 크기를 무시하고 기본 크기로 그린다(2주차 PDF 기준).
       else
         body = body.replace(/font-size:\s*(\d+)px;?/g, (match, size: string) =>
@@ -98,8 +100,8 @@ function buildDeck(week: DeckWeek, order: readonly string[]) {
 }
 
 export const decks = {
-  1: { title: "1주차", slides: buildDeck(1, weekOneOrder) },
-  2: { title: "2주차", slides: buildDeck(2, weekTwoDeck.order) },
+  2: { title: "2주차", slides: buildDeck(1, weekOneOrder) },
+  3: { title: "3주차", slides: buildDeck(2, weekTwoDeck.order) },
   4: { title: "4주차", slides: buildDeck(4, weekFourDeck.order) },
   5: { title: "5주차", slides: buildDeck(5, weekFiveDeck.order) },
 } satisfies Record<DeckWeek, { title: string; slides: unknown[] }>;
@@ -111,5 +113,5 @@ export function deckSlideHref(week: DeckWeek, id: string) {
 }
 
 export function slideHref(id: SlideId) {
-  return deckSlideHref(1, id);
+  return deckSlideHref(2, id);
 }

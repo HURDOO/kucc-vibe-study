@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import CommunityPage from "./Community";
 import { currentWeek, prompts, weeks, type Week } from "./content";
+import WeekSetup, { setupGuideUrl } from "./WeekSetup";
 import WeekOne from "./WeekOne";
 import WeekTwo from "./WeekTwo";
 import WeekFour from "./WeekFour";
@@ -51,7 +52,7 @@ function CurriculumRows({ compact = false }: { compact?: boolean }) {
                 <span className="status-label">
                   {week.number === currentWeek
                     ? "이번 주"
-                    : week.number < currentWeek && week.number in decks
+                    : week.number < currentWeek
                       ? "자료 보기"
                       : "미리보기"}
                 </span>
@@ -154,14 +155,19 @@ function Home() {
           <a href="#/week/4">실습 안내</a>
           <a href="#/slides/4/1">슬라이드</a>
           <a href="#/prompts?category=week4">프롬프트</a>
+          <strong>3주차 · {weeks[2].subtitle}</strong>
+          <a href="#/week/3">실습 안내</a>
+          <a href="#/slides/3/1">슬라이드</a>
+          <a href="#/prompts?category=week3">프롬프트</a>
           <strong>2주차 · {weeks[1].subtitle}</strong>
           <a href="#/week/2">실습 안내</a>
           <a href="#/slides/2/1">슬라이드</a>
           <a href="#/prompts?category=week2">프롬프트</a>
           <strong>1주차 · {weeks[0].subtitle}</strong>
-          <a href="#/week/1">실습 안내</a>
-          <a href="#/slides/1/1">슬라이드</a>
-          <a href="#/prompts?category=week1">프롬프트</a>
+          <a href="#/week/1">안내</a>
+          <a href={setupGuideUrl} target="_blank" rel="noreferrer">
+            노션
+          </a>
         </nav>
       </section>
       <section className="container home-section">
@@ -274,8 +280,8 @@ function UpcomingWeek({ week }: { week: Week }) {
 const promptTabs = [
   { id: "week5", label: "5주차" },
   { id: "week4", label: "4주차" },
+  { id: "week3", label: "3주차" },
   { id: "week2", label: "2주차" },
-  { id: "week1", label: "1주차" },
   { id: "common", label: "공통 도구" },
   { id: "all", label: "전체" },
 ];
@@ -492,7 +498,7 @@ function Guide() {
           },
           {
             q: "똑같은 프롬프트를 넣었는데 화면이 달라요.",
-            a: "색이나 배치가 조금 다를 수 있어요. 수업에서는 기능이 되는지 먼저 확인합니다. 1주차의 다섯 가지 기본 기능 체크리스트를 모두 확인한 뒤 개선 브리프를 작성해요.",
+            a: "색이나 배치가 조금 다를 수 있어요. 수업에서는 기능이 되는지 먼저 확인합니다. 2주차의 다섯 가지 기본 기능 체크리스트를 모두 확인한 뒤 개선 브리프를 작성해요.",
           },
           {
             q: "에러가 났는데 무슨 뜻인지 모르겠어요.",
@@ -767,8 +773,8 @@ export default function App() {
   const [hash, setHash] = useState(window.location.hash.slice(1) || "/");
   const [path, query = ""] = hash.split("?");
   const weekMatch = path.match(/^\/week\/([1-7])\/?$/);
-  const slideMatch = path.match(/^\/slides\/([1245])\/(\d+)\/?$/);
-  const slideWeek = (slideMatch ? Number(slideMatch[1]) : 1) as DeckWeek;
+  const slideMatch = path.match(/^\/slides\/([2-5])\/(\d+)\/?$/);
+  const slideWeek = (slideMatch ? Number(slideMatch[1]) : 2) as DeckWeek;
   const slideIndex = slideMatch ? Number(slideMatch[2]) - 1 : -1;
   const isSlide =
     slideIndex >= 0 && slideIndex < decks[slideWeek].slides.length;
@@ -815,8 +821,10 @@ export default function App() {
   else if (weekMatch)
     page =
       weekMatch[1] === "1" ? (
-        <WeekOne />
+        <WeekSetup />
       ) : weekMatch[1] === "2" ? (
+        <WeekOne />
+      ) : weekMatch[1] === "3" ? (
         <WeekTwo />
       ) : weekMatch[1] === "4" ? (
         <WeekFour />

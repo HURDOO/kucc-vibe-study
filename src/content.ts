@@ -19,6 +19,20 @@ export type Week = {
 export const weeks: Week[] = [
   {
     number: 1,
+    title: "AI가 코딩할 자리 만들기",
+    subtitle: "바이브코딩 환경 준비",
+    topic: "Node.js · Git · ChatGPT 앱 · Codex",
+    description:
+      "노션 안내를 보고 Node.js, Git, ChatGPT 앱을 설치합니다. Codex에게 설치가 잘 됐는지 물어보고, 그 화면을 찍어 보내면 과제 완료입니다.",
+    outcome: "Codex가 node와 git을 찾는 내 노트북",
+    goals: [
+      "운영체제에 맞는 Node.js와 Git을 설치합니다.",
+      "ChatGPT 앱에서 Codex로 전환합니다.",
+      "Codex에게 설치 상태를 확인받고 인증 사진을 보냅니다.",
+    ],
+  },
+  {
+    number: 2,
     title: "내가 쓸 도구, 내가 만들기",
     subtitle: "PDF 편집기 만들기",
     topic: "PROJECT_BRIEF · IMPROVEMENTS_BRIEF",
@@ -32,7 +46,7 @@ export const weeks: Week[] = [
     ],
   },
   {
-    number: 2,
+    number: 3,
     title: "내 커뮤니티, 인터넷에 열기",
     subtitle: "간단한 커뮤니티 만들기",
     topic: "서버와 클라이언트 · AGENTS.md · Skills",
@@ -43,20 +57,6 @@ export const weeks: Week[] = [
       "BRIEF 스킬로 기획서를 처음부터 쓰고 구현을 맡깁니다.",
       "서버와 클라이언트, localhost와 포트를 이해합니다.",
       "AGENTS.md와 Skills로 에이전트에게 기억과 노하우를 남깁니다.",
-    ],
-  },
-  {
-    number: 3,
-    title: "노트북에서 쓰고, 폰에서 읽기",
-    subtitle: "기기 간 개인 메모장",
-    topic: "데이터 저장 · 디자인 레퍼런스",
-    description:
-      "같은 메모를 여러 기기에서 읽고 씁니다. 마음에 드는 화면을 참고해 메모장의 디자인도 다듬습니다.",
-    outcome: "기기를 바꿔도 남아 있는 내 메모",
-    goals: [
-      "메모가 어디에 저장되는지 이해합니다.",
-      "내 계정의 메모가 다른 계정에 보이지 않는지 확인합니다.",
-      "레퍼런스에서 여백과 정보 순서를 가져와 적용합니다.",
     ],
   },
   {
@@ -122,7 +122,7 @@ export type Prompt = {
   // 슬라이드의 "프롬프트 #번호". 없으면 id를 표시한다.
   number?: string;
   title: string;
-  category: "week1" | "week2" | "week4" | "week5" | "common";
+  category: "week2" | "week3" | "week4" | "week5" | "common";
   when: string;
   text: string;
   check: string;

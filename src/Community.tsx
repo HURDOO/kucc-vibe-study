@@ -319,7 +319,7 @@ export default function CommunityPage() {
             <strong>보너스 · 버그 찾기</strong> Network 탭에서 글 목록을
             받아오는 응답에 비밀번호가 보이면 버그를 찾은 거예요.
           </p>
-          <a className="text-link" href={deckSlideHref(2, "csv-count")}>
+          <a className="text-link" href={deckSlideHref(3, "csv-count")}>
             함께 볼 슬라이드 <Icon name="up-right" size={14} />
           </a>
         </div>

@@ -416,7 +416,7 @@ export function PromptCard({
       <div id={id} hidden={!open} className="prompt-body">
         {prompt.clone && (
           <div className="repo-field">
-            <label htmlFor={`${id}-repo`}>1주차 실습 레포 주소</label>
+            <label htmlFor={`${id}-repo`}>2주차 실습 레포 주소</label>
             <input
               id={`${id}-repo`}
               type="url"

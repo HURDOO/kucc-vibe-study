@@ -51,26 +51,28 @@ node /Users/hurdoo/coding/production/bin/deployctl.mjs --json --compact plan kuc
 
 ## 포함한 화면
 
-- `#/`: 소개, 1주차 바로가기, 7주 커리큘럼
+사이트 주차는 실제 수업 회차를 따릅니다. 1주차는 노션 안내로 환경을 준비했으므로, Artifact 덱 제목의 주차보다 사이트 주차가 하나 큽니다(덱 "1주차" = 사이트 2주차). 슬라이드 원문 폴더(`src/slides/week1`, `week2`)는 예전 번호를 그대로 쓰고, `src/slides.ts`의 `decks`가 사이트 주차와 폴더를 잇습니다.
+
+- `#/`: 소개, 이번 주 바로가기, 7주 커리큘럼
 - `#/curriculum`: 전체 커리큘럼
-- `#/week/1`: 복제부터 2차 개선까지 안내, 두 브리프 복사·다운로드, 기본 기능 체크리스트
-- `#/week/2`: 2주차 실습 안내(프롬프트 #1–#9, 체크리스트, 서버·AGENTS.md·Skills 요약)
-- `#/community`: 2주차 STEP 11 커뮤니티 등록·둘러보기(접속 가능 여부 표시)
-- `#/slides/2/1`: 2주차 발표 슬라이드 55장(Artifact "KUCC 바이브코딩 스터디 2주차")
-- `#/week/4`, `#/slides/4/1`: 4주차 실습 안내(프롬프트 #1–#6)와 발표 슬라이드(Artifact "KUCC 바이브코딩 스터디 3주차")
-- `#/week/5`, `#/slides/5/1`: 5주차 실습 안내와 발표 슬라이드 37장(Artifact "KUCC 바이브코딩 스터디 4주차 · 혼자 따라하기"). 못 온 사람이 API 키 발급, 빌드(프롬프트 #1), 로그인 없는 `wrangler deploy --temporary` 배포(프롬프트 #2)를 따라 하고 인증샷을 보내면 출석으로 인정합니다
-- `#/week/3`, `#/week/6`–`#/week/7`: 주제와 학습 목표 미리보기. 상세 교안은 준비 중임을 표시합니다.
-- `#/prompts`: 1주차 4개(발표 슬라이드와 같은 문구) + 공통 3개 프롬프트, 분류, 검색, 복사
+- `#/week/1`: 1주차 환경 준비(Node.js, Git, ChatGPT 앱, Codex 확인) 요약과 노션 안내 링크
+- `#/week/2`, `#/slides/2/1`: PDF 편집기. 복제부터 2차 개선까지 안내, 두 브리프 복사·다운로드, 기본 기능 체크리스트, 발표 슬라이드 45장(Artifact "KUCC 바이브코딩 스터디 1주차")
+- `#/slides/2/19`: "Codex는 어떻게 동작할까?" 시작. `#/week/2?section=codex`로 Codex 소개 해설에 바로 이동
+- `#/week/3`, `#/slides/3/1`: 커뮤니티. 실습 안내(프롬프트 #1–#9, 체크리스트, 서버·AGENTS.md·Skills 요약)와 발표 슬라이드 55장(Artifact "KUCC 바이브코딩 스터디 2주차")
+- `#/community`: 3주차 STEP 11 커뮤니티 등록·둘러보기(접속 가능 여부 표시)
+- `#/week/4`, `#/slides/4/1`: 메모 앱 배포. 실습 안내(프롬프트 #1–#6)와 발표 슬라이드(Artifact "KUCC 바이브코딩 스터디 3주차")
+- `#/week/5`, `#/slides/5/1`: AI 안경 검증 앱. 실습 안내와 발표 슬라이드 37장(Artifact "KUCC 바이브코딩 스터디 4주차 · 혼자 따라하기"). 못 온 사람이 API 키 발급, 빌드(프롬프트 #1), 로그인 없는 `wrangler deploy --temporary` 배포(프롬프트 #2)를 따라 하고 인증샷을 보내면 출석으로 인정합니다
+- `#/week/6`–`#/week/7`: 주제와 학습 목표 미리보기. 상세 교안은 준비 중임을 표시합니다.
+- `#/prompts`: 주차별 프롬프트(발표 슬라이드와 같은 문구)와 공통 3개, 분류, 검색, 복사
 - `#/guide`: 수업 준비물, Windows/Mac 안내, 자주 묻는 질문
-- `#/slides/1/1`: 1주차 발표용 웹 슬라이드 45장. claude.ai Artifact 덱 "KUCC 바이브코딩 스터디 1주차"를 그대로 옮겼습니다. 슬라이드는 창에 꽉 차게 표시되고, 위아래 조작 막대는 마우스를 움직이거나 화면을 누르면 나타났다가 2.5초 뒤 사라집니다. 방향키, Space, Home/End, O(목차), F(전체 화면), Esc(실습으로) 지원
-- `#/slides/1/19`: "Codex는 어떻게 동작할까?" 시작. LLM, 도구, 에이전트 루프, 샌드박스·프로젝트·승인 모드 설명
-- `#/week/1?section=codex`: Codex 소개 해설과 예시로 바로 이동
+
+슬라이드는 창에 꽉 차게 표시되고, 위아래 조작 막대는 마우스를 움직이거나 화면을 누르면 나타났다가 2.5초 뒤 사라집니다. 방향키, Space, Home/End, O(목차), F(전체 화면), Esc(실습으로) 지원
 
 ## 자료 수정
 
 - `src/content.ts`: 주차 정보와 공통 프롬프트
-- `src/week-one.ts`: 1주차 프롬프트(슬라이드를 바꾸면 같은 문구로 맞춤), 체크리스트, 브리프 해설, 개선 후보, Ctrl+Z 예시, 모델 표
-- `src/WeekOne.tsx`: 1주차 실습 페이지와 수업 진행 순서
+- `src/week-one.ts`: 2주차(PDF 편집기) 프롬프트(슬라이드를 바꾸면 같은 문구로 맞춤), 체크리스트, 브리프 해설, 개선 후보, Ctrl+Z 예시, 모델 표
+- `src/WeekOne.tsx`: 2주차(PDF 편집기) 실습 페이지와 수업 진행 순서
 - `src/codex-intro.ts`: 실습 페이지의 Codex 소개 문구, 해설, 예시 코드와 공식 출처
 - `src/CodexIntro.tsx`, `src/CodexVisual.tsx`, `src/codex-intro.css`: 실습 페이지의 Codex 해설과 시각 예시
 - `src/slides/week1/*.html`: 발표 슬라이드 원문. Artifact 덱의 `project/slides/<id>.html`과 같은 형식(1920×1080, 인라인 스타일, `<aside>` 발표자 노트)이며 로고 주소만 `/slides/kucc-logo.svg`로 바꿨습니다
@@ -111,7 +113,7 @@ Codex 소개의 날씨 확률은 가상 수치이고, `tool: 파일 쓰기` 같�
 
 발표 슬라이드는 Artifact 덱의 문구를 그대로 옮겼으며, 위 기준으로 다시 검토하거나 고치지 않았습니다. 예를 들어 승인 모드 슬라이드는 "명령어를 실행할 때마다 확인"으로 단순화해 실습 페이지 설명과 다릅니다.
 
-5주차 덱은 공유 스타일(`project/deck.css`)을 쓰므로 `src/slides/week5/deck.css`에 `.deck-slide.deck-w5` 범위로 옮겨 두었습니다. 덱의 `deck.css`가 바뀌면 이 파일도 같이 맞추세요. 2주차 덱은 Artifact에서 `project/deck.json`과 `project/slides/*.html`을 받은 폴더로 `node scripts/sync-deck.mjs 2 <폴더>`를 실행해 동기화합니다. 새 이미지는 `public/slides/week2/`에 넣고 `src/slides/week2/assets.json`에 추가하세요. 1주차 슬라이드를 바꿀 때는 Artifact 덱을 수정한 뒤 해당 `project/slides/<id>.html`을 `src/slides/week1/`에 다시 복사하고, 순서가 바뀌면 `src/week-one-slides.ts`의 `slideOrder`도 맞춥니다. 슬라이드 글꼴은 사용 글자와 KS X 1001 한글 2,350자로 줄인 파일이므로, 그 밖의 글자는 대체 글꼴로 표시될 수 있습니다.
+5주차 덱은 공유 스타일(`project/deck.css`)을 쓰므로 `src/slides/week5/deck.css`에 `.deck-slide.deck-w5` 범위로 옮겨 두었습니다. 덱의 `deck.css`가 바뀌면 이 파일도 같이 맞추세요. 덱은 Artifact에서 `project/deck.json`과 `project/slides/*.html`을 받은 폴더로 `node scripts/sync-deck.mjs <폴더 번호> <폴더>`를 실행해 동기화합니다(사이트 3주차 덱은 폴더 번호 2). 새 이미지는 `public/slides/week<폴더 번호>/`에 넣고 해당 `assets.json`에 추가하세요. 사이트 2주차(`week1` 폴더) 슬라이드를 바꿀 때는 Artifact 덱을 수정한 뒤 해당 `project/slides/<id>.html`을 `src/slides/week1/`에 다시 복사하고, 순서가 바뀌면 `src/week-one-slides.ts`의 `slideOrder`도 맞춥니다. 슬라이드 글꼴은 사용 글자와 KS X 1001 한글 2,350자로 줄인 파일이므로, 그 밖의 글자는 대체 글꼴로 표시될 수 있습니다.
 
 ## 저장과 접근성
 
