@@ -1,0 +1,22 @@
+<section id="deploy" data-transition="fade">
+<div class="head"><p class="step">&gt; STEP 4 · 임시 배포</p><h2 class="title">로그인 없이, 명령어 한 줄로</h2></div>
+<div class="row">
+<div class="term" style="flex:1.2">
+<div class="term-bar"><div class="dots"><div class="dot-r"></div><div class="dot-y"></div><div class="dot-g"></div></div><p class="term-label">프롬프트 #2 · 같은 채팅에 그대로 입력</p></div>
+<p class="say"><span class="c-red"><b>&gt;</b></span> AGENTS.md의 <span class="c-gold">"배포"</span> 단계를 진행해 줘.</p>
+<p class="code"><span class="c-muted"># 그 안에서 돌아가는 명령</span><br><span class="c-red">$</span> npx wrangler deploy <span class="c-gold">--temporary</span></p>
+</div>
+<div class="card" style="gap:16px">
+<p class="tag">에이전트가 하는 일</p>
+<p class="body">1 · Worker로 돌아가게 정리</p>
+<p class="body">2 · AI 키를 비밀값으로 같이 올리기</p>
+<p class="body">3 · 임시 계정 만들고 배포</p>
+<p class="body">4 · 주소로 실제 호출 1회</p>
+</div>
+</div>
+<div class="fill"></div>
+<div class="tip"><x-icon class="tip-icon" name="Warning"></x-icon><p class="tip-text">임시 계정이라 <b>시간이 지나면 주소가 사라져요</b>. 주소가 나오면 바로 STEP 5로!</p></div>
+<p class="small">Cloudflare 약관 동의를 물으면 확인하고 yes. 가입 · 로그인은 필요 없어요.</p>
+<img class="logo" src="/slides/kucc-logo.svg" alt="KUCC 로고">
+<aside>두 번째 프롬프트는 한 줄이에요. 배포 순서는 AGENTS.md에 적혀 있으니 배포 단계를 진행해 달라고만 하면 돼요. 그 안에서 실제로 도는 건 npx wrangler deploy --temporary. Cloudflare 계정이 없어도 임시 계정을 하나 만들어서 배포해 줘요. 수업에서도 Codex에게 이 명령어를 그대로 실행하라고 했어요. AI 키는 .env.local에서 비밀값으로 같이 올라가요. 임시 계정은 정해진 시간이 지나면 사라지니까, 계속 쓰고 싶으면 출력에 나온 Claim URL로 내 계정에 옮길 수 있어요. 출석 인증만 할 거면 주소가 나오자마자 인증샷부터 찍으세요.</aside>
+</section>

@@ -69,7 +69,7 @@ const knownIcons = new Set([...iconSource.matchAll(/^ {2}([A-Z]\w*):/gm)].map((m
 const missingIcons = new Map();
 for (const id of deck.order) {
   const html = await readFile(path.join(target, `${id}.html`), "utf8");
-  for (const [, name] of html.matchAll(/<x-icon name="(\w+)"/g)) {
+  for (const [, name] of html.matchAll(/<x-icon\b[^>]*\sname="(\w+)"/g)) {
     if (!knownIcons.has(name)) missingIcons.set(name, [...(missingIcons.get(name) ?? []), id]);
   }
 }

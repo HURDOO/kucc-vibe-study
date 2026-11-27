@@ -1,0 +1,14 @@
+<section id="keysec" data-transition="fade">
+<div class="head"><p class="kicker">// ③ API 키</p><h2 class="title">API 키는 비밀번호처럼 다뤄요</h2></div>
+<div class="row">
+<div class="card"><div class="iconrow"><x-icon class="icon" name="Key"></x-icon><p class="tag">한 번만 보여 줘요</p></div><p class="body">대부분 만들 때만 전체 키가 보여요. <b>바로 저장</b>해 두세요</p></div>
+<div class="card"><div class="iconrow"><x-icon class="icon" name="Clock"></x-icon><p class="tag">만료 · 권한 설정</p></div><p class="body">언제까지 쓸지, 뭘 할 수 있는지 <b>정할 수 있어요</b> (서비스마다 다름)</p></div>
+<div class="card card-red"><div class="iconrow"><x-icon class="icon" name="Warning"></x-icon><p class="tag">새면 누구나 써요</p></div><p class="body">유출된 키로 <b>누구든 내 크레딧</b>을 써요. 바로 삭제하고 재발급</p></div>
+</div>
+<div class="card card-ink" style="flex:0;gap:14px">
+<p class="tag-gold">Codex 채팅에도 붙여넣지 마세요</p>
+<p class="body-light">채팅은 <b>기록에 남고</b> 어디로든 복사될 수 있어요. 키는 <span class="c-gold"><b>내가 직접 .env.local에</b></span> 넣고, Codex에게는 <span class="c-gold"><b>변수 이름(AI_API_KEY)만</b></span> 알려 줘요.</p>
+</div>
+<img class="logo" src="/slides/kucc-logo.svg" alt="KUCC 로고">
+<aside>API 키는 비밀번호처럼 작동해요. 대부분 서비스는 키를 만들 때 딱 한 번만 전체를 보여 줘요. 그래서 바로 저장해야 해요. 서비스에 따라 만료 시점이나 쓸 수 있는 범위를 정할 수도 있어요. 제일 중요한 건, 새는 순간 누구나 내 크레딧으로 쓸 수 있다는 것. 그래서 Codex 채팅창에도 붙여넣지 않아요. 대화는 기록에 남으니까요. 오늘 처음에 키를 직접 .env.local에 넣은 이유가 이거예요. Codex에게는 AI_API_KEY라는 이름만 알려 주고, 값은 파일에서 읽게 했어요.</aside>
+</section>

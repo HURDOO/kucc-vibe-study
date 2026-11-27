@@ -57,7 +57,9 @@ node /Users/hurdoo/coding/production/bin/deployctl.mjs --json --compact plan kuc
 - `#/week/2`: 2주차 실습 안내(프롬프트 #1–#9, 체크리스트, 서버·AGENTS.md·Skills 요약)
 - `#/community`: 2주차 STEP 11 커뮤니티 등록·둘러보기(접속 가능 여부 표시)
 - `#/slides/2/1`: 2주차 발표 슬라이드 55장(Artifact "KUCC 바이브코딩 스터디 2주차")
-- `#/week/3`–`#/week/7`: 주제와 학습 목표 미리보기. 상세 교안은 준비 중임을 표시합니다.
+- `#/week/4`, `#/slides/4/1`: 4주차 실습 안내(프롬프트 #1–#6)와 발표 슬라이드(Artifact "KUCC 바이브코딩 스터디 3주차")
+- `#/week/5`, `#/slides/5/1`: 5주차 실습 안내와 발표 슬라이드 37장(Artifact "KUCC 바이브코딩 스터디 4주차 · 혼자 따라하기"). 못 온 사람이 API 키 발급, 빌드(프롬프트 #1), 로그인 없는 `wrangler deploy --temporary` 배포(프롬프트 #2)를 따라 하고 인증샷을 보내면 출석으로 인정합니다
+- `#/week/3`, `#/week/6`–`#/week/7`: 주제와 학습 목표 미리보기. 상세 교안은 준비 중임을 표시합니다.
 - `#/prompts`: 1주차 4개(발표 슬라이드와 같은 문구) + 공통 3개 프롬프트, 분류, 검색, 복사
 - `#/guide`: 수업 준비물, Windows/Mac 안내, 자주 묻는 질문
 - `#/slides/1/1`: 1주차 발표용 웹 슬라이드 45장. claude.ai Artifact 덱 "KUCC 바이브코딩 스터디 1주차"를 그대로 옮겼습니다. 슬라이드는 창에 꽉 차게 표시되고, 위아래 조작 막대는 마우스를 움직이거나 화면을 누르면 나타났다가 2.5초 뒤 사라집니다. 방향키, Space, Home/End, O(목차), F(전체 화면), Esc(실습으로) 지원
@@ -109,7 +111,7 @@ Codex 소개의 날씨 확률은 가상 수치이고, `tool: 파일 쓰기` 같�
 
 발표 슬라이드는 Artifact 덱의 문구를 그대로 옮겼으며, 위 기준으로 다시 검토하거나 고치지 않았습니다. 예를 들어 승인 모드 슬라이드는 "명령어를 실행할 때마다 확인"으로 단순화해 실습 페이지 설명과 다릅니다.
 
-2주차 덱은 Artifact에서 `project/deck.json`과 `project/slides/*.html`을 받은 폴더로 `node scripts/sync-deck.mjs 2 <폴더>`를 실행해 동기화합니다. 새 이미지는 `public/slides/week2/`에 넣고 `src/slides/week2/assets.json`에 추가하세요. 1주차 슬라이드를 바꿀 때는 Artifact 덱을 수정한 뒤 해당 `project/slides/<id>.html`을 `src/slides/week1/`에 다시 복사하고, 순서가 바뀌면 `src/week-one-slides.ts`의 `slideOrder`도 맞춥니다. 슬라이드 글꼴은 사용 글자와 KS X 1001 한글 2,350자로 줄인 파일이므로, 그 밖의 글자는 대체 글꼴로 표시될 수 있습니다.
+5주차 덱은 공유 스타일(`project/deck.css`)을 쓰므로 `src/slides/week5/deck.css`에 `.deck-slide.deck-w5` 범위로 옮겨 두었습니다. 덱의 `deck.css`가 바뀌면 이 파일도 같이 맞추세요. 2주차 덱은 Artifact에서 `project/deck.json`과 `project/slides/*.html`을 받은 폴더로 `node scripts/sync-deck.mjs 2 <폴더>`를 실행해 동기화합니다. 새 이미지는 `public/slides/week2/`에 넣고 `src/slides/week2/assets.json`에 추가하세요. 1주차 슬라이드를 바꿀 때는 Artifact 덱을 수정한 뒤 해당 `project/slides/<id>.html`을 `src/slides/week1/`에 다시 복사하고, 순서가 바뀌면 `src/week-one-slides.ts`의 `slideOrder`도 맞춥니다. 슬라이드 글꼴은 사용 글자와 KS X 1001 한글 2,350자로 줄인 파일이므로, 그 밖의 글자는 대체 글꼴로 표시될 수 있습니다.
 
 ## 저장과 접근성
 

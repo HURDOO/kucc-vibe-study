@@ -1,0 +1,68 @@
+{
+  "title": "KUCC 바이브코딩 스터디 4주차 · 혼자 따라하기",
+  "order": [
+    "cover",
+    "howto",
+    "hook",
+    "compare",
+    "today",
+    "topic",
+    "div01",
+    "keywhere",
+    "apikey",
+    "skill",
+    "prompt1",
+    "div02",
+    "recall",
+    "rent",
+    "bike",
+    "life",
+    "split",
+    "static",
+    "static2",
+    "pieces",
+    "combos",
+    "arch",
+    "div03",
+    "apiwhat",
+    "aiapi",
+    "keysec",
+    "keyhide",
+    "env",
+    "div04",
+    "deploy",
+    "proof",
+    "verify",
+    "divnews",
+    "nclaude",
+    "ngpt",
+    "ngemini",
+    "end"
+  ],
+  "sections": {
+    "s1": {
+      "description": "시작하기: 출석 인정 방법, AI 안경 이야기, 오늘 만들 것",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "준비하고 맡기기: API 키 발급, 디자인 스킬, 빌드 프롬프트",
+      "start": "div01"
+    },
+    "s3": {
+      "description": "빌드하는 동안: 서버리스와 오늘 앱 구조",
+      "start": "div02"
+    },
+    "s4": {
+      "description": "API와 키: 외부 서비스 가져다 쓰기, AI API, 키 보안",
+      "start": "div03"
+    },
+    "s5": {
+      "description": "로그인 없이 임시 배포하고 인증샷 보내기",
+      "start": "div04"
+    },
+    "s6": {
+      "description": "바이브코딩 근황",
+      "start": "divnews"
+    }
+  }
+}

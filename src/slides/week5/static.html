@@ -1,0 +1,25 @@
+<section id="static" data-transition="fade">
+<div class="head"><p class="kicker">// ⑥ 화면과 함수의 차이</p><h2 class="title">코드가 어디서 실행되나요?</h2></div>
+<div class="row">
+<div class="stack" style="flex:1;gap:16px">
+<div class="iconrow"><x-icon class="icon-gray" name="Globe"></x-icon><p class="tag-gray">화면 · 정적 파일</p></div>
+<p class="ct">내 브라우저로 <b>파일이 통째로</b> 내려와요</p>
+<div class="term">
+<div class="term-bar"><div class="dots"><div class="dot-r"></div><div class="dot-y"></div><div class="dot-g"></div></div><p class="term-label">F12 → Sources</p></div>
+<p class="code">index.html<br>app.js <span class="c-muted">← 코드 전부 보임</span><br>style.css</p>
+</div>
+</div>
+<div class="stack" style="flex:1;gap:16px">
+<div class="iconrow"><x-icon class="icon" name="Lock"></x-icon><p class="tag">함수</p></div>
+<p class="ct">서버에서 실행되고 <b>결과만</b> 와요</p>
+<div class="term">
+<div class="term-bar"><div class="dots"><div class="dot-r"></div><div class="dot-y"></div><div class="dot-g"></div></div><p class="term-label">F12 → Network → api/solve</p></div>
+<p class="code">{ <span class="c-gold">"answer"</span>: "42",<br>  <span class="c-gold">"ms"</span>: 1830 }<br><span class="c-muted">// solve.js 코드는 안 보임</span></p>
+</div>
+</div>
+</div>
+<div class="fill"></div>
+<p class="note">정적 = 서버가 <b>계산 없이</b> 파일을 준다. 함수 = 서버가 <b>요청마다</b> 코드를 실행한다.</p>
+<img class="logo" src="/slides/kucc-logo.svg" alt="KUCC 로고">
+<aside>비유 대신 직접 확인해 봐요. 배포된 앱에서 F12를 열고 Sources 탭을 보면 index.html, app.js 같은 화면 파일이 통째로 보여요. 서버가 파일을 그대로 건네줬으니까요. 반면 Network 탭에서 api/solve 요청을 보면 결과 JSON만 와 있고, solve.js 코드는 어디에도 없어요. 서버에서 실행되고 결과만 보냈기 때문이에요. 화면이 움직인다고 정적이 아닌 게 아니에요. 정적은 서버가 계산하지 않고 파일을 그대로 준다는 뜻이에요. 그리고 화면 코드는 누구나 열어 볼 수 있다는 것, 이게 API 키 이야기로 이어져요.</aside>
+</section>

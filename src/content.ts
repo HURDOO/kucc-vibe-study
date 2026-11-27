@@ -1,9 +1,10 @@
 import { weekOnePrompts } from "./week-one";
 import { weekTwoPrompts } from "./week-two";
 import { weekFourPrompts } from "./week-four";
+import { weekFivePrompts } from "./week-five";
 
 // 홈과 메뉴가 먼저 보여줄 이번 주차
-export const currentWeek = 4;
+export const currentWeek = 5;
 
 export type Week = {
   number: number;
@@ -74,16 +75,16 @@ export const weeks: Week[] = [
   },
   {
     number: 5,
-    title: "아이디어를 작동하게 만들기",
-    subtitle: "구현 계획과 첫 번째 기능",
-    topic: "PROJECT_BRIEF · docs · 작업 세분화",
+    title: "세무냥이, 우리도 한번",
+    subtitle: "AI 안경 검증 앱 임시 배포",
+    topic: "서버리스 · API 키 · 임시 배포",
     description:
-      "만들기로 정한 내용을 기록하고, 확인할 수 있는 작은 작업으로 나눕니다. 첫 기능을 끝까지 연결합니다.",
-    outcome: "입력부터 결과까지 이어지는 핵심 기능",
+      "폰으로 문제를 찍으면 서버가 학교 AI로 풀어 주는 앱을 만들고, 로그인 없이 Cloudflare에 임시로 배포합니다. API 키를 왜 서버에만 두는지도 알아봅니다.",
+    outcome: "폰에서 문제를 찍으면 답이 뜨는 workers.dev 주소",
     goals: [
-      "필수 기능과 이번에 만들지 않을 기능을 구분합니다.",
-      "합의한 동작과 완료 기준을 docs에 기록합니다.",
-      "작업 하나를 구현하고 직접 확인합니다.",
+      "학교 API 키를 발급받고 .env.local에만 넣습니다.",
+      "서버리스에서 화면과 함수가 어떻게 나눠 일하는지 이해합니다.",
+      "wrangler 임시 배포로 로그인 없이 올리고 인증샷을 남깁니다.",
     ],
   },
   {
@@ -121,7 +122,7 @@ export type Prompt = {
   // 슬라이드의 "프롬프트 #번호". 없으면 id를 표시한다.
   number?: string;
   title: string;
-  category: "week1" | "week2" | "week4" | "common";
+  category: "week1" | "week2" | "week4" | "week5" | "common";
   when: string;
   text: string;
   check: string;
@@ -130,6 +131,7 @@ export type Prompt = {
   clone?: boolean;
 };
 export const prompts: Prompt[] = [
+  ...weekFivePrompts,
   ...weekFourPrompts,
   ...weekTwoPrompts,
   ...weekOnePrompts,

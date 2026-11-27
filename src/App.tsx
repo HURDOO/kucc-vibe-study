@@ -4,6 +4,7 @@ import { currentWeek, prompts, weeks, type Week } from "./content";
 import WeekOne from "./WeekOne";
 import WeekTwo from "./WeekTwo";
 import WeekFour from "./WeekFour";
+import WeekFive from "./WeekFive";
 import { decks, type DeckWeek } from "./slides";
 import "./slide-deck.css";
 import {
@@ -68,7 +69,7 @@ function Home() {
       href: `#/week/${currentWeek}`,
       icon: "book" as const,
       title: "실습 안내",
-      text: "AGENTS.md부터 배포·디자인까지 순서대로 따라가요",
+      text: "API 키부터 임시 배포·인증샷까지 순서대로 따라가요",
     },
     {
       href: `#/slides/${currentWeek}/1`,
@@ -79,14 +80,14 @@ function Home() {
     {
       href: `#/prompts?category=week${currentWeek}`,
       icon: "copy" as const,
-      title: "프롬프트 #1–#6",
+      title: "프롬프트 #1–#2",
       text: "슬라이드의 번호 그대로, 필요할 때 복사해요",
     },
     {
-      href: "#/community",
-      icon: "users" as const,
-      title: "서로 놀러가기",
-      text: "내 커뮤니티 주소를 올리고, 다른 사람 커뮤니티에 들어가요",
+      href: `#/week/${currentWeek}?section=attend`,
+      icon: "check" as const,
+      title: "출석 인정 방법",
+      text: "따라 만들고, AI가 답한 화면을 캡처해 보내요",
     },
   ];
   return (
@@ -105,11 +106,11 @@ function Home() {
             <h1 className="gradient-title">
               바이브코딩으로
               <br />
-              내 메모 앱 배포하기
+              AI 안경 검증 앱 만들기
             </h1>
             <p className="hero-description">
-              DB를 붙이고, 인터넷에 올리고, 에이전트에게 일할 판과 디자인
-              감각을 깔아 줘요.
+              폰으로 문제를 찍으면 서버가 AI로 풀어 줘요. 로그인 없이 인터넷에
+              올리고, 인증샷 한 장이면 출석이에요.
             </p>
             <div className="hero-actions">
               <a className="button primary" href={`#/week/${currentWeek}`}>
@@ -127,7 +128,7 @@ function Home() {
         <div className="section-heading">
           <div>
             <Eyebrow>THIS WEEK</Eyebrow>
-            <h2>오늘은 노트북 없이 돌아가는 서비스를 올려요.</h2>
+            <h2>오늘은 서버에 AI 키를 숨기고, 명령어 한 줄로 올려요.</h2>
             <p>수업 중에 필요한 자료를 여기서 바로 열어요.</p>
           </div>
         </div>
@@ -149,6 +150,10 @@ function Home() {
         </nav>
         <nav className="past-week" aria-label="지난 주차 자료">
           <span>지난 주차</span>
+          <strong>4주차 · {weeks[3].subtitle}</strong>
+          <a href="#/week/4">실습 안내</a>
+          <a href="#/slides/4/1">슬라이드</a>
+          <a href="#/prompts?category=week4">프롬프트</a>
           <strong>2주차 · {weeks[1].subtitle}</strong>
           <a href="#/week/2">실습 안내</a>
           <a href="#/slides/2/1">슬라이드</a>
@@ -267,6 +272,7 @@ function UpcomingWeek({ week }: { week: Week }) {
 }
 
 const promptTabs = [
+  { id: "week5", label: "5주차" },
   { id: "week4", label: "4주차" },
   { id: "week2", label: "2주차" },
   { id: "week1", label: "1주차" },
@@ -515,7 +521,15 @@ function Guide() {
   );
 }
 
-function SlideCanvas({ html, index }: { html: string; index: number }) {
+function SlideCanvas({
+  html,
+  index,
+  week,
+}: {
+  html: string;
+  index: number;
+  week: DeckWeek;
+}) {
   const frame = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
   useLayoutEffect(() => {
@@ -538,7 +552,7 @@ function SlideCanvas({ html, index }: { html: string; index: number }) {
       >
         <div
           key={index}
-          className="deck-slide"
+          className={`deck-slide deck-w${week}`}
           style={{ transform: `scale(${scale})` }}
           dangerouslySetInnerHTML={{ __html: html }}
         />
@@ -676,7 +690,11 @@ function SlideDeck({ week, index }: { week: DeckWeek; index: number }) {
             </div>
           </div>
         ) : (
-          <SlideCanvas html={slide.html} index={week * 1000 + index} />
+          <SlideCanvas
+            html={slide.html}
+            index={week * 1000 + index}
+            week={week}
+          />
         )}
       </main>
       <footer className="slide-controls">
@@ -749,7 +767,7 @@ export default function App() {
   const [hash, setHash] = useState(window.location.hash.slice(1) || "/");
   const [path, query = ""] = hash.split("?");
   const weekMatch = path.match(/^\/week\/([1-7])\/?$/);
-  const slideMatch = path.match(/^\/slides\/([124])\/(\d+)\/?$/);
+  const slideMatch = path.match(/^\/slides\/([1245])\/(\d+)\/?$/);
   const slideWeek = (slideMatch ? Number(slideMatch[1]) : 1) as DeckWeek;
   const slideIndex = slideMatch ? Number(slideMatch[2]) - 1 : -1;
   const isSlide =
@@ -802,6 +820,8 @@ export default function App() {
         <WeekTwo />
       ) : weekMatch[1] === "4" ? (
         <WeekFour />
+      ) : weekMatch[1] === "5" ? (
+        <WeekFive />
       ) : (
         <UpcomingWeek week={weeks[Number(weekMatch[1]) - 1]} />
       );

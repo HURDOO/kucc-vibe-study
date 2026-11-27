@@ -1,0 +1,17 @@
+<section id="static2" data-transition="fade">
+<div class="head"><p class="kicker">// ⑥-2 React · Svelte는요?</p><h2 class="title">움직이는 화면도 정적일 수 있어요</h2></div>
+<table class="tbl">
+<tr class="tbl-head"><th style="width:26%">방식</th><th style="width:46%">HTML을 누가, 언제 만드나</th><th style="width:28%">분류</th></tr>
+<tr class="tbl-alt"><td>React · Svelte (SPA)</td><td>브라우저가 JS로 그때그때</td><td>정적</td></tr>
+<tr><td>SSG (미리 생성)</td><td>빌드할 때 한 번</td><td>정적</td></tr>
+<tr class="tbl-alt"><td>SSR (Next.js 등)</td><td>서버가 요청마다</td><td style="color:#c3201f">함수</td></tr>
+</table>
+<div class="row">
+<div class="card card-gray"><p class="ct">빌드하면 평범한 파일</p><p class="body">.jsx · .svelte는 <b>npm run build</b>로 HTML · CSS · JS가 돼요</p></div>
+<div class="card card-gray"><p class="ct">Node는 화면이 아니에요</p><p class="body">빌드 도구나 서버 코드를 돌리는 <b>실행기</b>예요</p></div>
+</div>
+<div class="fill"></div>
+<p class="note">Vercel은 빌드 결과를 보고 <b>정적은 파일로, SSR · api/는 함수로</b> 알아서 나눠 올려요.</p>
+<img class="logo" src="/slides/kucc-logo.svg" alt="KUCC 로고">
+<aside>React나 Svelte 파일은 브라우저가 바로 못 읽어서 빌드하면 평범한 HTML, CSS, JS가 돼요. 서버는 그걸 그대로 주니까 정적이에요. 화면은 브라우저가 JS로 그려요. 반면 Next.js의 SSR처럼 요청마다 서버가 HTML을 만들면 함수예요. Node는 화면이 아니라 빌드 도구나 서버 코드를 돌리는 실행기고요. Vercel에 Next.js를 올리면 정적 페이지는 파일로, SSR과 API는 함수로 자동으로 나눠서 올려요. 오늘 앱은 그냥 HTML/JS와 api 폴더라서 정적 반, 함수 반이에요.</aside>
+</section>

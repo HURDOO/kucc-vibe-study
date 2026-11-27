@@ -1,0 +1,18 @@
+<section id="keyhide" data-transition="fade">
+<div class="head"><p class="kicker">// ④ 왜 서버가 따로 있을까?</p><h2 class="title">키를 화면에 넣으면 생기는 일</h2></div>
+<div class="row">
+<div class="card card-red"><div class="iconrow"><x-icon class="icon" name="Warning"></x-icon><p class="tag">화면 코드에 키를 넣으면</p></div><p class="body">개발자 도구(F12)만 열면 <b>누구나 키를 복사</b>할 수 있어요. 남이 내 크레딧으로 AI를 써요</p></div>
+<div class="card card-blue"><div class="iconrow"><x-icon class="icon-blue" name="Lock"></x-icon><p class="tag-blue">서버에 키를 숨기면</p></div><p class="body">AI 키는 <b>서버(함수)에서만</b> 쓰여요.<br>사용자 화면은 우리 서버(함수)의 주소만 알아요</p></div>
+</div>
+<div class="row-c" style="justify-content:center">
+<div class="node"><x-icon class="icon" name="Users"></x-icon><div class="node-text"><p class="node-title">화면</p><p class="node-sub">키 없음</p></div></div>
+<p class="arrow">→</p>
+<div class="node-red"><x-icon class="icon" name="Lock"></x-icon><div class="node-text"><p class="node-title">서버(함수)</p><p class="node-sub">키는 여기만</p></div></div>
+<p class="arrow">→</p>
+<div class="node-ink"><x-icon class="icon-gold" name="Key"></x-icon><div class="node-text"><p class="node-title-light">AI API</p><p class="node-sub-light">키 확인</p></div></div>
+</div>
+<div class="fill"></div>
+<div class="tip"><x-icon class="tip-icon" name="Lightbulb"></x-icon><p class="tip-text">배포한 다음에 F12 → Sources에서 직접 찾아봐요. 키가 <b>안 보이면</b> 성공이에요.</p></div>
+<img class="logo" src="/slides/kucc-logo.svg" alt="KUCC 로고">
+<aside>아까 퀴즈 이어서. 화면이 바로 AI를 부르면 안 되는 이유. 화면 코드는 누구나 볼 수 있으니까 키를 넣으면 F12만 눌러도 복사할 수 있어요. 남이 내 크레딧으로 AI를 쓰게 되죠. 그래서 키는 서버, 즉 함수에만 두고, 화면은 함수 주소만 알게 해요. 배포 끝나면 직접 F12로 확인해 봐요.</aside>
+</section>
