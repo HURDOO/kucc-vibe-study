@@ -12,14 +12,15 @@ export const weekFiveBuildPrompt = `이 폴더에 아래 두 파일을 그대로
 - 폰으로 문제를 찍으면 서버가 AI로 풀고, 폰이 화면과 소리(speechSynthesis)로 알려 줌
 - 구조: 프레임워크 없는 정적 HTML/CSS/JS + Cloudflare Worker 하나. AI 호출은 Worker의 /api/solve에서만 (사진은 저장 안 함)
 - 기능: 버튼 촬영(자동 촬영 금지), 업로드 전 긴 변 1280px JPEG로 축소, 모델 선택, 응답 시간 표시
-- 디자인: 설치된 taste-skill, 컨셉은 스마트 글래스 HUD (전체 화면 뷰파인더 + 하단 셔터)
+- 디자인: taste-skill(AGENTS.md 첫 단계에서 설치), 컨셉은 스마트 글래스 HUD (전체 화면 뷰파인더 + 하단 셔터)
 - AI: 고려대학교 API Gateway(OpenAI 호환). 문서 https://docs.factchat.kr/docs/korea-seoul/api-gateway/getting-started/overview 를 읽고 그대로 따를 것. 주소는 https://api.baze.co/v1/gateway. 키는 이 폴더의 apikey.txt에 키 값만 한 줄로 들어 있음. 서버 코드는 환경변수 AI_API_KEY로 읽고, 필요한 설정은 apikey.txt를 보고 알아서 만들 것. 기본 모델은 /models에서 찾은 Claude Haiku 5.5, 드롭다운엔 Claude·GPT·Gemini 하나씩
 - DB 없음
 - 배포: wrangler 임시 배포(로그인 없이)
 
 === AGENTS.md ===
 # 작업 규칙
-- 시작하면 저장소 구성: .gitignore(apikey.txt, .env*, .dev.vars, node_modules, .wrangler), docs/SPEC.md·TASKS.md·DECISIONS.md를 PROJECT_BRIEF.md 기준으로 작성
+- 가장 먼저 npx skills add Leonxlnx/taste-skill --skill taste-skill 을 실행해 디자인 스킬을 설치하고, .agents/skills/taste-skill/SKILL.md를 읽어 디자인에 적용할 것
+- 그다음 저장소 구성: .gitignore(apikey.txt, .env*, .dev.vars, node_modules, .wrangler), docs/SPEC.md·TASKS.md·DECISIONS.md를 PROJECT_BRIEF.md 기준으로 작성
 - 계획을 짧게 보여 주고, 확인받으면 멈추지 말고 끝까지. 사람만 할 수 있는 일(키 발급)만 요청하고 멈출 것
 ## 빌드
 - 로컬에서만(wrangler dev). 로컬 실행에 필요한 설정(.dev.vars 등)은 apikey.txt를 보고 알아서 만들기
@@ -50,20 +51,6 @@ export const weekFivePrompts: Prompt[] = [
     when: "STEP 4 · 빌드가 끝난 뒤 같은 채팅에서",
     text: "AGENTS.md의 \"배포\" 단계를 진행해 줘.",
     check:
-      "안에서 npx wrangler deploy --temporary가 돌아요. Cloudflare 약관 동의를 물으면 yes. 임시 주소는 시간이 지나면 사라지니 바로 인증샷을 찍어요.",
-  },
-];
-
-// 프롬프트 목록에는 넣지 않고 5주차 페이지에서만 보여 주는 준비 단계
-export const weekFiveSetup: Prompt[] = [
-  {
-    id: "5-skill",
-    number: "스킬",
-    title: "taste-skill 설치",
-    category: "week5",
-    when: "STEP 2 · 프롬프트 #1을 넣기 전에 프로젝트 폴더 터미널에서",
-    text: "npx skills add Leonxlnx/taste-skill --skill taste-skill",
-    destination: "터미널에 입력",
-    check: "에이전트는 시작할 때 스킬을 읽어요. 그래서 프롬프트 #1보다 먼저 설치해요.",
+      "안에서 npx wrangler deploy --temporary가 돌아요. Cloudflare 약관 동의를 물으면 yes. 임시 주소는 시간이 지나면 사라지니 바로 폰에서 열어 봐요.",
   },
 ];

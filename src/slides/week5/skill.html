@@ -1,7 +1,7 @@
 <section id="skill" data-transition="fade">
-<div class="head"><p class="step">&gt; STEP 2 · 디자인 스킬 설치</p><h2 class="title">AI 티 나는 디자인, 스킬로 막기</h2></div>
+<div class="head"><p class="step">&gt; STEP 2 · 디자인 스킬 · Codex가 설치</p><h2 class="title">AI 티 나는 디자인, 스킬로 막기</h2></div>
 <div class="term">
-<div class="term-bar"><div class="dots"><div class="dot-r"></div><div class="dot-y"></div><div class="dot-g"></div></div><p class="term-label">프로젝트 폴더에서</p></div>
+<div class="term-bar"><div class="dots"><div class="dot-r"></div><div class="dot-y"></div><div class="dot-g"></div></div><p class="term-label">프롬프트 #1 안에서 Codex가 먼저 실행해요</p></div>
 <p class="code"><span class="c-accent">$</span> npx skills add Leonxlnx/taste-skill --skill taste-skill</p>
 </div>
 <div class="row">
@@ -9,7 +9,7 @@
 <div class="card card-blue"><p class="ct-blue">프로젝트에 같이 저장</p><p class="body"><b>.agents/skills/</b> 폴더에 들어가요. git에 같이 올라가서 <b>누가 받아도 같은 스킬</b>을 써요</p></div>
 </div>
 <div class="fill"></div>
-<div class="tip"><x-icon class="tip-icon" name="Lightbulb"></x-icon><p class="tip-text">에이전트는 <b>시작할 때</b> 스킬을 읽어요. 그래서 프롬프트 넣기 <b>전에</b> 설치해요.</p></div>
+<div class="tip"><x-icon class="tip-icon" name="Lightbulb"></x-icon><p class="tip-text">터미널에 직접 칠 필요 없어요. 프롬프트 #1이 Codex에게 <b>먼저 설치하고 읽게</b> 시켜요.</p></div>
 <img class="logo" src="/slides/kucc-logo.svg" alt="KUCC 로고">
-<aside>지난주에 디자인 스킬 이야기를 했죠. 오늘은 실제로 하나 설치해서 써 봐요. taste-skill은 AI가 만든 티가 나는 디자인을 피하게 해 주는 스킬이에요. 프로젝트 폴더 안 .agents/skills에 설치돼서 git에 같이 올라가요. 에이전트는 세션을 시작할 때 스킬 목록을 읽기 때문에, 프롬프트를 넣기 전에 설치해야 해요.</aside>
+<aside>지난주에 디자인 스킬 이야기를 했죠. 오늘은 실제로 하나 설치해서 써 봐요. taste-skill은 AI가 만든 티가 나는 디자인을 피하게 해 주는 스킬이에요. 프로젝트 폴더 안 .agents/skills에 설치돼서 git에 같이 올라가요. 설치 명령은 직접 치지 않아요. 프롬프트 #1에 "먼저 이 명령으로 스킬을 설치하고 SKILL.md를 읽어 둘 것"이라고 적어 두어서, Codex가 빌드 전에 알아서 설치하고 읽어요. 배포 명령을 Codex에게 맡기는 것과 같은 방식이에요.</aside>
 </section>

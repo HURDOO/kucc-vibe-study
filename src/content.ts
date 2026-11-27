@@ -84,7 +84,7 @@ export const weeks: Week[] = [
     goals: [
       "학교 API 키를 발급받아 apikey.txt에 넣고, 설정은 Codex에게 맡깁니다.",
       "서버리스에서 화면과 함수가 어떻게 나눠 일하는지 이해합니다.",
-      "wrangler 임시 배포로 로그인 없이 올리고 인증샷을 남깁니다.",
+      "wrangler 임시 배포로 로그인 없이 올리고 폰에서 확인합니다.",
     ],
   },
   {

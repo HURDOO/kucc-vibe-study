@@ -61,7 +61,7 @@ node /Users/hurdoo/coding/production/bin/deployctl.mjs --json --compact plan kuc
 - `#/week/3`, `#/slides/3/1`: 커뮤니티. 실습 안내(프롬프트 #1–#9, 체크리스트, 서버·AGENTS.md·Skills 요약)와 발표 슬라이드 55장(Artifact "KUCC 바이브코딩 스터디 2주차")
 - `#/community`: 3주차 STEP 11 커뮤니티 등록·둘러보기(접속 가능 여부 표시)
 - `#/week/4`, `#/slides/4/1`: 메모 앱 배포. 실습 안내(프롬프트 #1–#6)와 발표 슬라이드(Artifact "KUCC 바이브코딩 스터디 3주차")
-- `#/week/5`, `#/slides/5/1`: AI 안경 검증 앱. 실습 안내와 발표 슬라이드 37장(Artifact "KUCC 바이브코딩 스터디 4주차 · 혼자 따라하기"). 못 온 사람이 API 키 발급, 빌드(프롬프트 #1), 로그인 없는 `wrangler deploy --temporary` 배포(프롬프트 #2)를 따라 하고 인증샷을 보내면 출석으로 인정합니다
+- `#/week/5`, `#/slides/5/1`: AI 안경 검증 앱. 실습 안내와 발표 슬라이드 37장(Artifact "KUCC 바이브코딩 스터디 4주차 · 혼자 따라하기"). 못 온 사람이 API 키 발급, 빌드(프롬프트 #1), 로그인 없는 `wrangler deploy --temporary` 배포(프롬프트 #2)를 따라 할 수 있습니다
 - `#/week/6`–`#/week/7`: 주제와 학습 목표 미리보기. 상세 교안은 준비 중임을 표시합니다.
 - `#/prompts`: 주차별 프롬프트(발표 슬라이드와 같은 문구)와 공통 3개, 분류, 검색, 복사
 - `#/guide`: 수업 준비물, Windows/Mac 안내, 자주 묻는 질문

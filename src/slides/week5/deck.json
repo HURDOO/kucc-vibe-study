@@ -41,7 +41,7 @@
   ],
   "sections": {
     "s1": {
-      "description": "시작하기: 출석 인정 방법, AI 안경 이야기, 오늘 만들 것",
+      "description": "시작하기: 따라 하는 순서, AI 안경 이야기, 오늘 만들 것",
       "start": "cover"
     },
     "s2": {
@@ -57,7 +57,7 @@
       "start": "div03"
     },
     "s5": {
-      "description": "로그인 없이 임시 배포하고 인증샷 보내기",
+      "description": "로그인 없이 임시 배포하고 폰에서 확인하기",
       "start": "div04"
     },
     "s6": {

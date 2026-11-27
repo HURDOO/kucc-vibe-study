@@ -70,7 +70,7 @@ function Home() {
       href: `#/week/${currentWeek}`,
       icon: "book" as const,
       title: "실습 안내",
-      text: "API 키부터 임시 배포·인증샷까지 순서대로 따라가요",
+      text: "API 키부터 임시 배포까지 순서대로 따라가요",
     },
     {
       href: `#/slides/${currentWeek}/1`,
@@ -85,10 +85,10 @@ function Home() {
       text: "슬라이드의 번호 그대로, 필요할 때 복사해요",
     },
     {
-      href: `#/week/${currentWeek}?section=attend`,
+      href: `#/week/${currentWeek}?section=prepare`,
       icon: "check" as const,
-      title: "출석 인정 방법",
-      text: "따라 만들고, AI가 답한 화면을 캡처해 보내요",
+      title: "학교 API 키 발급",
+      text: "llm.korea.ac.kr에서 키를 만들어 apikey.txt에 넣어요",
     },
   ];
   return (
@@ -111,7 +111,7 @@ function Home() {
             </h1>
             <p className="hero-description">
               폰으로 문제를 찍으면 서버가 AI로 풀어 줘요. 로그인 없이 인터넷에
-              올리고, 인증샷 한 장이면 출석이에요.
+              올리고, 폰에서 바로 써 봐요.
             </p>
             <div className="hero-actions">
               <a className="button primary" href={`#/week/${currentWeek}`}>
