@@ -6,7 +6,8 @@ import WeekOne from "./WeekOne";
 import WeekTwo from "./WeekTwo";
 import WeekFour from "./WeekFour";
 import WeekFive from "./WeekFive";
-import { decks, type DeckWeek } from "./slides";
+import WeekSix from "./WeekSix";
+import { deckSlideHref, decks, type DeckWeek } from "./slides";
 import "./slide-deck.css";
 import {
   Eyebrow,
@@ -21,7 +22,7 @@ import {
 function CurriculumRows({ compact = false }: { compact?: boolean }) {
   const parts = [
     { label: "PART 1 · 1–3주차", title: "함께 만들며 익히기", from: 1, to: 3 },
-    { label: "PART 2 · 4–7주차", title: "내 프로젝트 완성하기", from: 4, to: 7 },
+    { label: "PART 2 · 4–6주차", title: "혼자서도 끝까지", from: 4, to: 6 },
   ];
   return (
     <div className="curriculum-list">
@@ -69,8 +70,8 @@ function Home() {
     {
       href: `#/week/${currentWeek}`,
       icon: "book" as const,
-      title: "실습 안내",
-      text: "API 키부터 임시 배포까지 순서대로 따라가요",
+      title: "오늘의 흐름",
+      text: "챕터별로 슬라이드에 바로 들어가요",
     },
     {
       href: `#/slides/${currentWeek}/1`,
@@ -79,16 +80,16 @@ function Home() {
       text: `오늘 수업 ${decks[currentWeek as DeckWeek].slides.length}장을 한눈에 보기`,
     },
     {
-      href: `#/prompts?category=week${currentWeek}`,
+      href: deckSlideHref(6, "pwalab"),
       icon: "copy" as const,
-      title: "프롬프트 #1–#2",
-      text: "슬라이드의 번호 그대로, 필요할 때 복사해요",
+      title: "PWA 실습 프롬프트",
+      text: "AI 안경 앱을 폰에 설치하는 한 문장",
     },
     {
-      href: `#/week/${currentWeek}?section=prepare`,
+      href: deckSlideHref(6, "flow"),
       icon: "check" as const,
-      title: "학교 API 키 발급",
-      text: "llm.korea.ac.kr에서 키를 만들어 apikey.txt에 넣어요",
+      title: "바이브코딩 6단계",
+      text: "아이디어부터 Tasks까지 혼자 가는 순서",
     },
   ];
   return (
@@ -103,22 +104,22 @@ function Home() {
               <span aria-hidden="true">&gt;</span> WEEK{" "}
               {String(currentWeek).padStart(2, "0")} · 오늘 수업 자료
             </p>
-            <Eyebrow>KUCC VIBE CODING STUDY · 7 WEEKS</Eyebrow>
+            <Eyebrow>KUCC VIBE CODING STUDY · 6 WEEKS</Eyebrow>
             <h1 className="gradient-title">
-              바이브코딩으로
+              마지막 바이브코딩
               <br />
-              AI 안경 검증 앱 만들기
+              지식들 나열해볼게요
             </h1>
             <p className="hero-description">
-              폰으로 문제를 찍으면 서버가 AI로 풀어 줘요. 로그인 없이 인터넷에
-              올리고, 폰에서 바로 써 봐요.
+              AI 안경 앱을 폰에 설치해 두고, API 키와 잡기술, 혼자
+              바이브코딩하는 흐름을 정리하며 스터디를 마무리해요.
             </p>
             <div className="hero-actions">
               <a className="button primary" href={`#/week/${currentWeek}`}>
-                {currentWeek}주차 실습 시작하기 <Icon name="arrow" size={18} />
+                {currentWeek}주차 안내 보기 <Icon name="arrow" size={18} />
               </a>
-              <a className="button outlined" href="#/slides/6/1">
-                <Icon name="play" size={16} /> 6주차 발표 슬라이드
+              <a className="button outlined" href={`#/slides/${currentWeek}/1`}>
+                <Icon name="play" size={16} /> 발표 슬라이드
               </a>
             </div>
           </div>
@@ -129,7 +130,7 @@ function Home() {
         <div className="section-heading">
           <div>
             <Eyebrow>THIS WEEK</Eyebrow>
-            <h2>오늘은 서버에 AI 키를 숨기고, 명령어 한 줄로 올려요.</h2>
+            <h2>오늘은 마지막 회차, 혼자서도 끝까지 가는 법을 정리해요.</h2>
             <p>수업 중에 필요한 자료를 여기서 바로 열어요.</p>
           </div>
         </div>
@@ -151,6 +152,10 @@ function Home() {
         </nav>
         <nav className="past-week" aria-label="지난 주차 자료">
           <span>지난 주차</span>
+          <strong>5주차 · {weeks[4].subtitle}</strong>
+          <a href="#/week/5">실습 안내</a>
+          <a href="#/slides/5/1">슬라이드</a>
+          <a href="#/prompts?category=week5">프롬프트</a>
           <strong>4주차 · {weeks[3].subtitle}</strong>
           <a href="#/week/4">실습 안내</a>
           <a href="#/slides/4/1">슬라이드</a>
@@ -174,7 +179,7 @@ function Home() {
         <div className="section-heading">
           <div>
             <Eyebrow>CURRICULUM</Eyebrow>
-            <h2>7주 동안 함께 만들 것들</h2>
+            <h2>6주 동안 함께 만든 것들</h2>
             <p>작은 도구로 연습하고, 나만의 프로젝트로 이어가요.</p>
           </div>
           <a className="text-link" href="#/curriculum">
@@ -183,8 +188,7 @@ function Home() {
         </div>
         <CurriculumRows compact />
         <p className="section-footnote">
-          1–{currentWeek}주차 자료가 준비되어 있어요. 다음 주차의 상세 자료는
-          순서대로 채워집니다.
+          1–6주차 자료가 모두 준비되어 있어요. 6주 동안 수고 많으셨어요.
         </p>
       </section>
       <div className="container home-help">
@@ -198,7 +202,7 @@ function Curriculum() {
   return (
     <div className="container page-container">
       <PageIntro
-        eyebrow="THE SEVEN-WEEK JOURNEY"
+        eyebrow="THE SIX-WEEK JOURNEY"
         title={
           <>
             이번 주에는
@@ -207,10 +211,10 @@ function Curriculum() {
           </>
         }
         description="첫 도구부터 나만의 프로젝트까지. 각 주차에서 자료와 실습을 확인하세요."
-        mark="07"
+        mark="06"
       >
         <div className="intro-chips">
-          <span>7주 과정</span>
+          <span>6주 과정</span>
           <span>함께하는 60분 + 자유 실습 30분</span>
         </div>
       </PageIntro>
@@ -256,11 +260,6 @@ function UpcomingWeek({ week }: { week: Week }) {
             프롬프트는 수업 전에 추가됩니다.
           </p>
           <span>{week.topic}</span>
-          {week.number === 6 && (
-            <a href="#/slides/6/1" className="text-link">
-              6주차 발표 슬라이드 보기 <Icon name="arrow" size={16} />
-            </a>
-          )}
           <a href={`#/week/${currentWeek}`} className="text-link">
             {currentWeek}주차 자료 먼저 보기 <Icon name="arrow" size={16} />
           </a>
@@ -271,7 +270,7 @@ function UpcomingWeek({ week }: { week: Week }) {
           <span>← 이전 주차</span>
           <strong>{weeks[week.number - 2].title}</strong>
         </a>
-        {week.number < 7 && (
+        {week.number < weeks.length && (
           <a href={`#/week/${week.number + 1}`}>
             <span>다음 주차 →</span>
             <strong>{weeks[week.number].title}</strong>
@@ -293,7 +292,7 @@ const promptTabs = [
 const pickCategory = (value: string | null) =>
   promptTabs.some((tab) => tab.id === value)
     ? value!
-    : `week${currentWeek}`;
+    : promptTabs[0].id;
 
 function PromptsPage({ initialCategory }: { initialCategory: string | null }) {
   const [category, setCategory] = useState(pickCategory(initialCategory));
@@ -362,7 +361,7 @@ function PromptsPage({ initialCategory }: { initialCategory: string | null }) {
           <PromptCard
             key={prompt.id}
             prompt={prompt}
-            defaultOpen={prompt.category === `week${currentWeek}` || prompt.id === "1-1"}
+            defaultOpen={prompt.category === category || prompt.id === "1-1"}
           />
         ))}
       </div>
@@ -490,7 +489,7 @@ function Guide() {
               개선 브리프를 적용합니다.
             </p>
           </div>
-          <footer>10명의 스터디원, 함께하는 7주.</footer>
+          <footer>10명의 스터디원, 함께한 6주.</footer>
         </aside>
       </div>
       <section className="faq-section">
@@ -777,7 +776,7 @@ function NotFound() {
 export default function App() {
   const [hash, setHash] = useState(window.location.hash.slice(1) || "/");
   const [path, query = ""] = hash.split("?");
-  const weekMatch = path.match(/^\/week\/([1-7])\/?$/);
+  const weekMatch = path.match(/^\/week\/([1-6])\/?$/);
   const slideMatch = path.match(/^\/slides\/([2-6])\/(\d+)\/?$/);
   const slideWeek = (slideMatch ? Number(slideMatch[1]) : 2) as DeckWeek;
   const slideIndex = slideMatch ? Number(slideMatch[2]) - 1 : -1;
@@ -804,7 +803,7 @@ export default function App() {
           : path === "/community"
             ? "서로 놀러가기"
             : path === "/curriculum"
-            ? "7주 커리큘럼"
+            ? "6주 커리큘럼"
             : path === "/guide"
               ? "이용 안내"
               : "바이브코딩 스터디";
@@ -835,6 +834,8 @@ export default function App() {
         <WeekFour />
       ) : weekMatch[1] === "5" ? (
         <WeekFive />
+      ) : weekMatch[1] === "6" ? (
+        <WeekSix />
       ) : (
         <UpcomingWeek week={weeks[Number(weekMatch[1]) - 1]} />
       );

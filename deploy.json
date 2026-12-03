@@ -3,7 +3,7 @@
   "appId": "kucc",
   "imageRepository": "ghcr.io/hurdoo/kucc-vibe-study",
   "displayName": "KUCC 바이브코딩 스터디",
-  "description": "KUCC 7주 바이브코딩 스터디 교안, 프롬프트, 발표 자료와 커뮤니티 목록",
+  "description": "KUCC 6주 바이브코딩 스터디 교안, 프롬프트, 발표 자료와 커뮤니티 목록",
   "containerPort": 8080,
   "healthPath": "/healthz",
   "access": "public",

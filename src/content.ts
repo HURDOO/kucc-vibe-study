@@ -4,7 +4,7 @@ import { weekFourPrompts } from "./week-four";
 import { weekFivePrompts } from "./week-five";
 
 // 홈과 메뉴가 먼저 보여줄 이번 주차
-export const currentWeek = 5;
+export const currentWeek = 6;
 
 export type Week = {
   number: number;
@@ -89,30 +89,16 @@ export const weeks: Week[] = [
   },
   {
     number: 6,
-    title: "다른 사람이 써볼 시간",
-    subtitle: "MVP 완성과 배포",
-    topic: "개발자도구 · 로그 · 디버깅",
+    title: "마지막 바이브코딩 지식들",
+    subtitle: "혼자서도 끝까지 가는 법",
+    topic: ".env · 잡기술 · 실전 흐름 · 정보 구하기",
     description:
-      "실제로 써볼 수 있는 첫 버전을 공개합니다. 사용 중 생기는 문제를 AI와 함께 찾아 고칩니다.",
-    outcome: "다른 사람이 사용해본 첫 버전",
+      "AI 안경 앱을 PWA로 폰에 설치해 두고, 지금까지 넘어갔던 API 키와 .env, 잡기술을 정리합니다. 아이디어부터 배포까지 혼자 가는 흐름과 정보를 구하는 법으로 스터디를 마무리합니다.",
+    outcome: "폰에 설치한 AI 안경 앱과 혼자 바이브코딩하는 6단계",
     goals: [
-      "핵심 기능이 이어지는 최소 제품을 완성합니다.",
-      "실패한 동작과 에러를 함께 전달합니다.",
-      "수정한 버전을 배포하고 다시 확인합니다.",
-    ],
-  },
-  {
-    number: 7,
-    title: "만들었으니까, 더 좋게",
-    subtitle: "기능 확장과 결과물 공유",
-    topic: "변경 범위 · 기존 기능 확인",
-    description:
-      "써보니 필요한 기능 하나를 더합니다. 이전에 잘 되던 기능도 확인하고, 서로의 결과물을 구경합니다.",
-    outcome: "새 기능을 더한 내 프로젝트와 제작 기록",
-    goals: [
-      "변경하기 전 잘 되는 상태를 저장합니다.",
-      "기능 하나를 추가하고 기존 동작을 다시 확인합니다.",
-      "무엇을 만들고 어떻게 고쳤는지 공유합니다.",
+      "API 키를 .env.local에 두고 코드에는 이름만 쓰는 이유를 이해합니다.",
+      "쿠키·스토리지, IP·도메인, HTTPS, CLI·MCP가 무엇인지 알아봅니다.",
+      "아이디어 → BRIEF → 첫 버전 → 수정 → UI → Tasks 흐름을 익힙니다.",
     ],
   },
 ];
