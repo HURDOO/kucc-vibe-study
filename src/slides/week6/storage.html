@@ -1,0 +1,8 @@
+<section id="storage" data-transition="fade">
+<div class="head"><p class="kicker">// 한눈에 비교</p><h2 class="title">세 저장소 한눈에 보기</h2></div>
+<div class="sg"><div class="sg-h"></div><div class="sg-hh">세션 쿠키</div><div class="sg-h">sessionStorage</div><div class="sg-h">localStorage</div><div class="sg-k">언제까지</div><div class="sg-hot">브라우저를 닫을 때까지</div><div class="sg-c">그 탭을 닫을 때까지</div><div class="sg-c">지울 때까지 계속</div><div class="sg-k">서버로</div><div class="sg-hot">요청마다 자동으로 따라감</div><div class="sg-c">안 감</div><div class="sg-c">안 감</div><div class="sg-k">JS로 읽기</div><div class="sg-hot">HttpOnly 모드면 못 읽음</div><div class="sg-c">읽을 수 있음</div><div class="sg-c">읽을 수 있음</div><div class="sg-k">이럴 때</div><div class="sg-hot">로그인 (세션 토큰)</div><div class="sg-c">작성 중인 글 임시 보관</div><div class="sg-c">다크 모드, 최근 본 항목</div></div>
+<div class="fill"></div>
+<div class="tip"><x-icon class="tip-icon" name="Lock"></x-icon><p class="tip-text">로그인 토큰을 localStorage에 두면 악성 스크립트가 꺼내 갈 수 있어요. 로그인은 <b>HttpOnly 모드로 저장한 쿠키</b>가 더 안전.</p></div>
+<img class="logo" src="/slides/kucc-logo.svg" alt="KUCC 로고">
+<aside>세 곳을 한눈에 정리하면 이래요. 세션 쿠키는 브라우저를 닫을 때까지 남고, 요청마다 서버로 자동으로 따라가요. 쿠키를 HttpOnly 모드로 저장하면 자바스크립트로도 못 읽어서, 해킹 스크립트가 토큰을 훔쳐 가기 어려워요. sessionStorage와 localStorage는 서버로 안 가고, 자바스크립트로 누구나 읽을 수 있어요. 그래서 로그인 토큰을 localStorage에 넣는 코드를 AI가 짜 오면, HttpOnly 모드 쿠키로 바꿔 달라고 해 보세요.</aside>
+</section>

@@ -1,0 +1,18 @@
+<section id="api" data-transition="fade">
+<div class="head"><p class="kicker">// ① API 다시 보기</p><h2 class="title">API = 외부 서비스를 내 것으로 가져오기</h2></div>
+<div class="point"><p class="point-text">외부 서비스(AI · 지도 · 결제 · 로그인)의 기능을 <span class="c-accent"><b>내 앱으로 가져와 쓰는 것</b></span>.<br>핵심은 하나: <b>정해진 형식대로 호출하면</b> 남의 기능이 내 앱 안에서 돌아가요.</p></div>
+<div class="row">
+<div class="term grow">
+<div class="term-bar"><div class="dots"><div class="dot-r"></div><div class="dot-y"></div><div class="dot-g"></div></div><p class="term-label">요청 · 내 앱 → AI API</p></div>
+<p class="code-sm"><span class="c-cyan">POST</span> api.anthropic.com/v1/messages<br><span class="c-muted">x-api-key:</span> <span class="c-gold">AI_API_KEY</span><br>{ "model": "claude-haiku-5-5",<br>"messages": [{ "role": "user",<br>"content": <span class="c-green">"이 문제 풀어 줘"</span> }] }</p>
+</div>
+<div class="term grow">
+<div class="term-bar"><div class="dots"><div class="dot-r"></div><div class="dot-y"></div><div class="dot-g"></div></div><p class="term-label">응답 · AI API → 내 앱</p></div>
+<p class="code-sm"><span class="c-cyan">200 OK</span><br>{ "content": [{ "text":<br><span class="c-green">"정답은 3번이에요. 왜냐하면…"</span> }] }</p>
+</div>
+</div>
+<div class="fill"></div>
+<p class="note">형식만 맞추면 돼요: <b>정해진 주소 + 키 + 정해진 모양의 요청 → 정해진 모양의 응답</b></p>
+<img class="logo" src="/slides/kucc-logo.svg" alt="KUCC 로고">
+<aside>API는 외부 서비스의 기능을 내 앱으로 가져와 쓰는 거예요. AI 답변, 지도, 결제, 로그인 같은 걸 내가 직접 만들지 않고 가져다 쓰죠. 핵심은 하나예요. 그 서비스가 정해 둔 형식대로 호출하면 된다. 정해진 주소로, 키를 붙여서, 정해진 모양(JSON)으로 보내면 정해진 모양으로 답이 와요. 지난주 AI 안경 앱이 사진을 보내고 풀이를 받아 온 게 정확히 이 구조예요. 형식은 서비스 문서에 다 나와 있고, 그 문서를 읽고 맞추는 건 AI가 해 줘요.</aside>
+</section>

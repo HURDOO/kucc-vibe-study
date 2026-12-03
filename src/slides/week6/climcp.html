@@ -1,0 +1,10 @@
+<section id="climcp" data-transition="fade">
+<div class="head"><p class="kicker">// ⑦ CLI와 MCP</p><h2 class="title">AI는 버튼보다 글자가 편해요</h2></div>
+<div class="point"><p class="point-text">우리가 쓰는 AI는 <span class="c-accent"><b>LLM</b></span>, 글자를 읽고 글자를 만드는 모델이에요.<br>그래서 사람처럼 버튼을 누르는 것보다 <b>글자만으로 조종할 수 있는 방법</b>이 훨씬 편해요. 그게 CLI와 MCP예요.</p></div>
+<div class="row">
+<div class="card card-red"><p class="tag">CLI · 터미널 명령어</p><p class="body">마우스로 누르는 화면이 나오기 전에 쓰던 방식이라 한동안 잊혔다가, <b>AI가 글자로 만들기 좋아서</b> 다시 떠올랐어요.</p><div class="fill"></div><div class="term-sm"><p class="code-sm"><span class="c-muted">$</span> gh issue create --title "로그인 버그"</p></div></div>
+<div class="card card-blue"><p class="tag-blue">MCP · AI 전용 API</p><p class="body">서비스가 서버에 <b>AI 전용으로 만들어 둔 API</b>예요. 이렇게 요청해요.</p><div class="fill"></div><div class="term-sm"><p class="code-sm">{ "method": "tools/call",<br>"params": { "name": "create_issue",<br>"arguments": { "title": "로그인 버그" } } }</p></div></div>
+</div>
+<img class="logo" src="/slides/kucc-logo.svg" alt="KUCC 로고">
+<aside>CLI와 MCP를 이해하려면 먼저 우리가 쓰는 AI가 뭔지 생각해 보면 돼요. LLM은 글자를 읽고 글자를 만드는 모델이에요. 그래서 사람처럼 화면을 보고 버튼을 누르는 것보다, 글자만으로 조종할 수 있는 방법이 훨씬 편해요. 그 방법이 두 가지예요. CLI는 터미널에서 쓰는 명령어예요. 마우스로 누르는 화면이 나오기 전에는 다 이렇게 썼는데, 화면이 생기고 나서는 개발자들만 쓰는 도구가 됐죠. 그런데 AI가 글자로 명령어를 만들기 딱 좋아서 다시 주목받고 있어요. 왼쪽은 GitHub에 이슈를 만드는 명령어 한 줄이에요. MCP는 서비스가 서버에 AI 전용으로 만들어 둔 API예요. 오른쪽처럼 "이 도구를 이 값으로 실행해 줘"라는 형식으로 요청해요. 같은 이슈 만들기를 두 방법으로 한 거예요. Figma나 Notion 커넥터가 이 MCP로 연결돼요.</aside>
+</section>

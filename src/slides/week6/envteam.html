@@ -1,0 +1,13 @@
+<section id="envteam" data-transition="fade">
+<div class="head"><p class="kicker">// 이렇게 굴러가요</p><h2 class="title">새 팀원이 들어올 때 · 배포할 때</h2></div>
+<div class="frows">
+<div class="frow"><p class="fnum">1</p><p class="flabel">받기</p><p class="ftext">git clone 하면 <b>.env.local은 없어요</b> (안 올렸으니까)</p></div>
+<div class="frow"><p class="fnum">2</p><p class="flabel">복사</p><p class="ftext"><span class="c-accent"><b>.env.example</b></span>을 복사해서 <span class="c-accent"><b>.env.local</b></span> 만들기</p></div>
+<div class="frow"><p class="fnum">3</p><p class="flabel">채우기</p><p class="ftext">각자 발급받은 키를 빈칸에 채우기</p></div>
+<div class="frow"><p class="fnum">4</p><p class="flabel">배포</p><p class="ftext">Vercel 환경변수에 <b>같은 이름</b>으로 넣기 (vercel env add)</p></div>
+</div>
+<div class="fill"></div>
+<div class="tip"><x-icon class="tip-icon" name="Warning"></x-icon><p class="tip-text"><b>VITE_ · NEXT_PUBLIC_</b>으로 시작하는 변수는 화면 코드에 그대로 들어가 <b>누구나 볼 수 있어요</b>. 비밀 키 이름에는 붙이지 마세요.</p></div>
+<img class="logo" src="/slides/kucc-logo.svg" alt="KUCC 로고">
+<aside>팀으로 일할 때는 이렇게 굴러가요. 새 팀원이 clone하면 .env.local은 없어요. 그래서 .env.example을 복사해서 .env.local을 만들고, 각자 발급받은 키로 채워요. 배포할 때는 Vercel 환경변수에 같은 이름으로 넣고요. 지난주에 Codex가 vercel env add로 한 게 이거예요. 에이전트한테는 ".env.example 보고 필요한 키 목록이랑 어디서 발급받는지 알려 줘"라고 시키면 편해요. 하나 주의할 점: VITE_나 NEXT_PUBLIC_으로 시작하는 변수는 화면 코드에 그대로 박혀서 F12만 누르면 보여요. 비밀 키에는 절대 붙이지 마세요.</aside>
+</section>

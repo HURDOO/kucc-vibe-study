@@ -1,0 +1,21 @@
+<section id="envall" data-transition="fade">
+<div class="head"><p class="kicker">// ③ .env 파일</p><h2 class="title">키는 .env.local에, 코드엔 이름만</h2></div>
+<div class="row">
+<div class="col">
+<p class="big-red">.env.local</p>
+<p class="body">· 내 컴퓨터 전용, <b>진짜 키 값</b><br>· GitHub에 <b>절대 안 올림</b> (.gitignore)</p>
+<p class="big-blue">.env.example</p>
+<p class="body">· 이름만 적고 <b>값은 비운</b> 양식<br>· GitHub에 올려서 팀원이 보고 채움</p>
+<p class="small">apikey.txt의 정식 버전이에요. Vite · Next.js가 알아서 읽어요.</p>
+</div>
+<div class="col" style="flex:1.25">
+<div class="term-sm"><p class="tag-gold">.env.local</p><p class="code-sm">AI_API_KEY=<span class="c-red">sk-8f2a91c7e4…</span></p></div>
+<div class="term-sm"><p class="tag-gold">.env.example</p><p class="code-sm">AI_API_KEY=</p></div>
+<div class="term-sm"><p class="tag-gold">api/solve.js · 코드에서 가져오기</p><p class="code-sm"><span class="c-cyan">const</span> key = process.env.<span class="c-gold">AI_API_KEY</span></p></div>
+</div>
+</div>
+<div class="fill"></div>
+<div class="term-sm"><p class="small-light">Codex도 키 값은 열어 보지 않고, 이름으로 불러서 실행만 해요</p><p class="code-sm"><span class="c-muted">$</span> node <span class="c-gold">--env-file=.env.local</span> test.js</p></div>
+<img class="logo" src="/slides/kucc-logo.svg" alt="KUCC 로고">
+<aside>apikey.txt의 정식 버전이 .env 파일이에요. 두 개만 기억하면 돼요. .env.local에는 내 컴퓨터에서만 쓰는 진짜 키 값을 넣고, .gitignore에 넣어서 GitHub에는 절대 안 올려요. .env.example에는 이름만 적고 값은 비워 둬요. 이건 GitHub에 올려서 팀원이 "아 이런 키가 필요하구나" 하고 자기 키로 채우게 하는 양식이에요. 코드에서는 process.env.AI_API_KEY처럼 이름으로만 가져와요. 그래서 코드를 누가 봐도 키는 몰라요. Codex 같은 에이전트도 마찬가지예요. 테스트할 때 키 파일을 열어서 값을 읽는 게 아니라, node --env-file=.env.local처럼 파일을 이름으로 불러서 실행만 해요. 키 값은 AI 대화에 한 번도 안 나타나요.</aside>
+</section>

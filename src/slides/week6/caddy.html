@@ -1,0 +1,12 @@
+<section id="caddy" data-transition="fade">
+<div class="head"><p class="kicker">// ⑥ 직접 서버를 열 때</p><h2 class="title">무료 인증서 Let's Encrypt, 그리고 두 가지 도구</h2></div>
+<div class="point"><p class="point-text">보통 기업은 유료 인증기관을 쓰지만, <span class="c-accent"><b>Let's Encrypt</b></span>는 <b>90일짜리 무료 인증서</b>를 발급해 줘요.<br>그래서 개발자들은 <b>90일마다 자동 갱신</b>을 걸어 두고 써요. 그리고 이 자동화를 대신 해 주는 도구가 두 가지 있어요.</p></div>
+<div class="row">
+<div class="card"><p class="tag-gray">certbot</p><p class="ct">nginx 같은 웹서버로 직접 배포할 때</p><div class="fill"></div><div class="term-sm"><p class="code-sm"><span class="c-muted">$</span> sudo certbot --nginx -d my-app.com</p></div></div>
+<div class="card"><p class="tag-gray">Caddy</p><p class="ct">그런 웹서버 없이 간단히 띄울 때</p><div class="fill"></div><div class="term-sm"><p class="code-sm"><span class="c-muted">$</span> caddy reverse-proxy<br>--from my-app.com --to :3000</p></div></div>
+</div>
+<div class="fill"></div>
+<div class="tip"><x-icon class="tip-icon" name="Lightbulb"></x-icon><p class="tip-text">준비물은 <b>내 도메인</b> 하나. 그다음은 에이전트에게 <b>"이 도메인에 HTTPS 붙여 줘"</b>라고 하면 해 줘요.<br>Vercel · Cloudflare에 배포하면 이것까지 <b>자동</b>으로 처리해줘요. (주소를 그냥 생성해줌)</p></div>
+<img class="logo" src="/slides/kucc-logo.svg" alt="KUCC 로고">
+<aside>직접 서버를 열면 인증서도 직접 챙겨야 해요. 보통 기업은 돈을 내고 유료 인증기관에서 받지만, Let's Encrypt라는 곳은 90일짜리 인증서를 무료로 발급해 줘요. 대신 90일마다 새로 받아야 해서, 개발자들은 자동 갱신을 걸어 두고 써요. 이 일을 해 주는 도구가 두 가지 있어요. nginx 같은 웹서버를 직접 띄워서 배포하고 있다면 certbot을 쓰고, 그런 웹서버 없이 간단히 띄우는 거라면 Caddy가 서버 역할과 HTTPS를 한 번에 해 줘요. 둘 다 몰라도 돼요. 필요한 건 내 도메인 하나예요. 도메인이 있으면 에이전트에게 "이 도메인에 HTTPS 붙여 줘"라고 하면 알아서 해 줘요. 그리고 Vercel이나 Cloudflare에 배포하면 이 과정까지 전부 자동이라, 우리가 지금까지 신경 쓸 일이 없었던 거예요.</aside>
+</section>

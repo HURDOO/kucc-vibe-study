@@ -1,0 +1,17 @@
+<section id="nneon" data-transition="fade">
+<div class="head"><p class="kicker">// 근황 ④ Google</p><h2 class="title">Gemini 4 Neon, 코딩이 꽤 좋아졌어요</h2></div>
+<div class="row">
+<div class="card card-blue"><p class="tag-blue">후기 ① 고치고 테스트까지</p><p class="body" style="font-size:28px;line-height:1.5">버그 있는 프로그램 3개 → 고친 뒤 <b>준비한 테스트 전부 통과</b>. 크롬 확장을 <b>E2E 테스트</b>까지 끝낸 사례도</p></div>
+<div class="card card-blue"><p class="tag-blue">후기 ② 교차 리뷰어로</p><p class="body" style="font-size:28px;line-height:1.5"><b>Opus로 구현 → Neon으로 검토</b> → 지적을 다시 Claude에게. 틀린 지적도 섞여 있어서 <b>리뷰어로 쓸 때</b> 더 좋았다는 의견</p></div>
+</div>
+<p class="ct">벤치마크 (Artificial Analysis · 실제 코딩 도구에 넣고 돌린 점수)</p>
+<div class="row">
+<div class="card card-hot card-tight"><p class="tag">코딩 에이전트 종합</p><p class="big-red">59 vs 58</p><p class="body">Neon vs Opus 5.5 (각자 CLI에서)</p></div>
+<div class="card card-tight"><p class="tag">작업당 평균 시간</p><p class="big">30.5분 vs 66분</p><p class="body">Neon이 두 배 넘게 빨라요</p></div>
+<div class="card card-tight"><p class="tag-gray">FrontierCode (코드 구현)</p><p class="big">43 vs 49</p><p class="body">여긴 Fable 5.2가 앞서요</p></div>
+</div>
+<div class="fill"></div>
+<p class="note">후기 출처: Reddit r/ClaudeCode 등 · 이 슬라이드 자료도 GPT가 찾아왔어요</p>
+<img class="logo" src="/slides/kucc-logo.svg" alt="KUCC 로고">
+<aside>Antigravity에서 쓰는 Gemini 4 Neon이 코딩을 꽤 잘한다는 얘기가 많아요. 호평이 구체적인 건 코드 리뷰, 버그 수정, 구현부터 테스트까지 한 번에 맡기는 작업이었어요. 사전 체험자 한 명은 오류가 있던 프로그램 세 개를 줬더니 Neon이 고친 뒤 준비해 둔 테스트가 다 통과했다고 했어요. 다만 일부 경계 조건은 남았고, 서버 용량 오류로 멈춘 적도 있었대요. Reddit에선 크롬 확장을 설계부터 E2E 테스트까지 끝냈다는 사례도 있었고요. 재밌는 건 교차 리뷰 용도예요. Opus로 구현하고 Neon으로 검토시킨 다음, 나온 지적을 Claude에게 넘겨 고치는 식이에요. Neon 지적 중엔 틀린 것도 꽤 있어서, 혼자 맡기기보다 리뷰어로 쓸 때 더 좋았다는 의견도 있었어요. 벤치마크로 보면 Artificial Analysis 코딩 에이전트 종합 점수에서 Antigravity CLI에 Neon Extra High가 59점, Claude Code에 Opus 5.5 Max가 58점이에요. 작업당 평균 시간은 Neon이 30.5분, Opus가 66분 정도. 대신 개별 코드 구현 평가인 FrontierCode에선 Claude Code에 Fable 5.2가 49점, Neon이 43점으로 Fable이 앞섰어요. 실제 코딩 도구에 넣고 돌린 점수라 의미가 있어요. 그리고 이 자료도 GPT가 찾아 준 거예요.</aside>
+</section>

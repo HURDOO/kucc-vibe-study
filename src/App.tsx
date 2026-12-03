@@ -117,8 +117,8 @@ function Home() {
               <a className="button primary" href={`#/week/${currentWeek}`}>
                 {currentWeek}주차 실습 시작하기 <Icon name="arrow" size={18} />
               </a>
-              <a className="button outlined" href={`#/slides/${currentWeek}/1`}>
-                <Icon name="play" size={16} /> 발표 슬라이드
+              <a className="button outlined" href="#/slides/6/1">
+                <Icon name="play" size={16} /> 6주차 발표 슬라이드
               </a>
             </div>
           </div>
@@ -256,6 +256,11 @@ function UpcomingWeek({ week }: { week: Week }) {
             프롬프트는 수업 전에 추가됩니다.
           </p>
           <span>{week.topic}</span>
+          {week.number === 6 && (
+            <a href="#/slides/6/1" className="text-link">
+              6주차 발표 슬라이드 보기 <Icon name="arrow" size={16} />
+            </a>
+          )}
           <a href={`#/week/${currentWeek}`} className="text-link">
             {currentWeek}주차 자료 먼저 보기 <Icon name="arrow" size={16} />
           </a>
@@ -773,7 +778,7 @@ export default function App() {
   const [hash, setHash] = useState(window.location.hash.slice(1) || "/");
   const [path, query = ""] = hash.split("?");
   const weekMatch = path.match(/^\/week\/([1-7])\/?$/);
-  const slideMatch = path.match(/^\/slides\/([2-5])\/(\d+)\/?$/);
+  const slideMatch = path.match(/^\/slides\/([2-6])\/(\d+)\/?$/);
   const slideWeek = (slideMatch ? Number(slideMatch[1]) : 2) as DeckWeek;
   const slideIndex = slideMatch ? Number(slideMatch[2]) - 1 : -1;
   const isSlide =

@@ -3,6 +3,8 @@ import weekTwoDeck from "./slides/week2/deck.json";
 import weekFourDeck from "./slides/week4/deck.json";
 import weekFiveDeck from "./slides/week5/deck.json";
 import "./slides/week5/deck.css";
+import weekSixDeck from "./slides/week6/deck.json";
+import "./slides/week6/deck.css";
 
 // claude.ai Artifact 덱의 슬라이드 원문(1920×1080)
 const files = import.meta.glob<string>("./slides/week*/*.html", {
@@ -61,7 +63,7 @@ const weekOneOrder = [
 ] as const;
 export type SlideId = (typeof weekOneOrder)[number];
 // 사이트 주차 번호. 1주차는 노션으로 진행해 덱이 없다.
-export type DeckWeek = 2 | 3 | 4 | 5;
+export type DeckWeek = 2 | 3 | 4 | 5 | 6;
 
 function titleOf(html: string) {
   const heading = html.match(/<h[12][^>]*>([\s\S]*?)<\/h[12]>/)?.[1] ?? "";
@@ -104,6 +106,7 @@ export const decks = {
   3: { title: "3주차", slides: buildDeck(2, weekTwoDeck.order) },
   4: { title: "4주차", slides: buildDeck(4, weekFourDeck.order) },
   5: { title: "5주차", slides: buildDeck(5, weekFiveDeck.order) },
+  6: { title: "6주차", slides: buildDeck(6, weekSixDeck.order) },
 } satisfies Record<DeckWeek, { title: string; slides: unknown[] }>;
 
 export function deckSlideHref(week: DeckWeek, id: string) {

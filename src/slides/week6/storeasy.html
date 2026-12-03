@@ -1,0 +1,12 @@
+<section id="storeasy" data-transition="fade">
+<div class="head"><p class="kicker">// ③ 쿠키와 스토리지</p><h2 class="title">브라우저의 저장소 세 가지</h2></div>
+<div class="stack" style="gap:34px">
+<div class="lane"><p class="lane-name" style="background:#c3201f">Cookie</p><div class="node grow"><div class="node-text"><p class="node-title">브라우저에 저장</p><p class="node-sub">계정 토큰 등</p></div></div><p class="arrow">→</p><div class="node-red grow"><div class="node-text"><p class="node-title">요청마다</p><p class="node-sub">서버로 자동 전송</p></div></div></div>
+<div class="lane"><p class="lane-name" style="background:#1f5fd1">sessionStorage</p><div class="node grow"><div class="node-text"><p class="node-title">현재 탭에 저장</p><p class="node-sub">작성 중인 글 임시저장 등</p></div></div><p class="arrow">→</p><div class="node grow"><div class="node-text"><p class="node-title">그 탭 안에서만</p><p class="node-sub">다른 탭은 모름, 끄면 사라짐</p></div></div></div>
+<div class="lane"><p class="lane-name" style="background:#9a5b00">localStorage</p><div class="node grow"><div class="node-text"><p class="node-title">브라우저에 저장</p><p class="node-sub">다크 모드 설정 등</p></div></div><p class="arrow">→</p><div class="node grow"><div class="node-text"><p class="node-title">껐다 켜도</p><p class="node-sub">그대로 남음 · 서버로는 안 보냄</p></div></div></div>
+</div>
+<div class="fill"></div>
+<div class="tip"><x-icon class="tip-icon" name="Search"></x-icon><p class="tip-text">직접 보기: 아무 사이트에서 <b>F12 → Application 탭 → Cookies · Local Storage</b></p></div>
+<img class="logo" src="/slides/kucc-logo.svg" alt="KUCC 로고">
+<aside>브라우저에는 저장소가 세 개 있어요. 쿠키, sessionStorage, localStorage. 쿠키는 브라우저에 저장되지만, 요청할 때마다 서버로 자동으로 따라가요. 그래서 로그인 정보를 담기에 딱 맞아요. 바로 다음 장에서 볼게요. sessionStorage는 그 탭 안에서만 쓰는 저장소예요. 다른 탭에서는 안 보이고, 탭을 닫으면 사라져요. 작성 중인 글을 잠깐 보관할 때 써요. localStorage는 브라우저를 껐다 켜도 그대로 남는 저장소인데, 서버로는 안 가요. 다크 모드 같은 설정을 저장할 때 써요. 지금 아무 사이트에서 F12, Application 탭을 열어 보면 실제로 뭐가 들어 있는지 다 보여요.</aside>
+</section>

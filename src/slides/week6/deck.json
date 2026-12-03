@@ -1,0 +1,85 @@
+{
+  "title": "KUCC 바이브코딩 스터디 5주차",
+  "order": [
+    "cover",
+    "agenda",
+    "pwalab",
+    "div01",
+    "api",
+    "apikey",
+    "envall",
+    "envteam",
+    "div02",
+    "jabmap",
+    "jab1",
+    "storeasy",
+    "login",
+    "storage",
+    "jab2",
+    "ipdomain",
+    "https",
+    "caddy",
+    "jab3",
+    "climcp",
+    "jab4",
+    "pwaeasy",
+    "pwa",
+    "pwaprompt",
+    "pusheasy",
+    "pwatry",
+    "jabsum",
+    "div03",
+    "flow",
+    "step12",
+    "step34",
+    "step5",
+    "step6",
+    "roles",
+    "div04",
+    "ndots",
+    "npickle",
+    "norca",
+    "nneon",
+    "nagy",
+    "ncvp",
+    "nquix",
+    "nwatch",
+    "div05",
+    "community",
+    "tools",
+    "kullm",
+    "div06",
+    "recap",
+    "end"
+  ],
+  "sections": {
+    "s1": {
+      "description": "시작하기: 마지막 회차, 오늘의 흐름",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "API와 비밀 키: API 다시 보기, 키를 파일에 둔 이유, .env 삼총사",
+      "start": "div01"
+    },
+    "s3": {
+      "description": "코딩에 도움되는 잡기술: 쿠키와 스토리지, IP와 도메인, HTTPS, CLI와 MCP, 그리고 AI 안경 앱 PWA 실습과 알림",
+      "start": "div02"
+    },
+    "s4": {
+      "description": "실제 바이브코딩 흐름: 아이디어에서 Tasks까지 6단계",
+      "start": "div03"
+    },
+    "s5": {
+      "description": "바이브코딩 근황: dots, 피클, Orca Bots, Gemini 4 Neon, Antigravity, Mythos 개인 신청, 애플워치",
+      "start": "div04"
+    },
+    "s6": {
+      "description": "정보를 구하는 법: 커뮤니티, 용도별 AI, 고려대 LLM API Gateway",
+      "start": "div05"
+    },
+    "s7": {
+      "description": "스터디 마무리: 5주 돌아보기",
+      "start": "div06"
+    }
+  }
+}

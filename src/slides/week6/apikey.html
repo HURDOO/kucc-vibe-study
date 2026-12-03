@@ -1,0 +1,14 @@
+<section id="apikey" data-transition="fade">
+<div class="head"><p class="kicker">// ② API 키</p><h2 class="title">API 키 = 출입증 + 법인카드</h2></div>
+<div class="row">
+<div class="card card-blue"><div class="iconrow"><x-icon class="icon-blue" name="Key"></x-icon><p class="tag-blue">출입증</p></div><p class="ct">누가 보낸 요청인지 증명</p><p class="body">키가 없거나 틀리면 서비스가 요청을 <b>거절</b>해요. 키로 "이건 OO의 요청"임을 확인해요.</p></div>
+<div class="card card-red"><div class="iconrow"><x-icon class="icon" name="Warning"></x-icon><p class="tag">실제 결제 발생</p></div><p class="ct">쓴 만큼 키 주인에게 청구</p><p class="body">남이 내 키로 요청하면 <b>요금과 사용량은 내 몫</b>이에요. 학교 키라면 내 할당량이 사라져요.</p></div>
+</div>
+<div class="fill"></div>
+<div class="card card-ink flat">
+<p class="tag-gold">그래서 AI에게도 키 값은 안 알려 줘요</p>
+<p class="body-light">코드에도, GitHub에도, <span class="c-gold"><b>AI와의 채팅에도</b></span> 키 값을 붙여 넣지 않아요.<br>키는 <span class="c-gold"><b>파일에 적어 두고</b></span>, AI에게는 "키는 그 파일에 있어"라고 <b>위치만</b> 알려 줘요.</p>
+</div>
+<img class="logo" src="/slides/kucc-logo.svg" alt="KUCC 로고">
+<aside>API 키는 두 가지 역할을 해요. 출입증처럼 누가 보낸 요청인지 증명하고, 법인카드처럼 쓴 만큼 키 주인에게 청구돼요. 키가 새면 남이 내 카드를 긁는 거죠. 그래서 AI에게도 채팅으로 키 값을 붙여 넣으면 안 돼요. 대화 기록에 남고, AI가 그 값을 코드에 그대로 박아 넣기 쉽고, 그 코드가 GitHub에 올라가면 공개돼요. 지난번에 굳이 apikey.txt 파일에 저장하게 한 이유가 이거예요. 키는 파일에 적어 두고, AI에게는 위치만 알려 줍니다. 실제 프로젝트에서는 그 파일을 .env 파일로 써요.</aside>
+</section>
